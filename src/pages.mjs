@@ -1,5 +1,6 @@
 // Every page of the site as a function of the build context. Returns page objects for layout().
 import { esc, icon, logo, breadcrumbs, fieldError } from './lib/layout.mjs';
+import { accountAndAdminPages } from './pages-account.mjs';
 
 const well = (ctx, image, { link, lazy = true } = {}) => {
   const inner = image
@@ -212,6 +213,8 @@ function productPage(ctx, p) {
     { name: t(`categories.${p.category}.name`), href: url(`/shop/${p.category}/`) }, { name: p.tr.name, href: url(path) }
   ]);
   const isSite = p.type === 'website';
+  const oneOff = (b) => (b.billing || 'one_off') === 'one_off';
+  const plans = p.price_breaks.filter((b) => b.currency === 'EUR' && ['monthly', 'yearly'].includes(b.billing));
   const optionKey = Object.keys(p.variants[0].options)[0];
   const variantLabel = (v) => Object.values(v.options).join(' / ') || t('product.standard');
   const variants = p.variants.length > 1
@@ -225,7 +228,7 @@ function productPage(ctx, p) {
       <input class="input" id="qty" name="quantity" type="number" inputmode="numeric" min="${p.min_quantity}" max="${p.max_online_quantity}" step="${p.quantity_step}" value="${p.min_quantity}" aria-describedby="qty-hint">
       <button class="btn-square btn-square--lg" type="button" data-qty-up>${icon.plus}<span class="sr-only">${t('product.increase')}</span></button></div>
       <p class="field-hint" id="qty-hint">${t('product.qty_hint', { min: p.min_quantity, step: p.quantity_step, max: p.max_online_quantity })}</p></div>`;
-  const breaks = p.price_breaks.filter((b) => !b.variant_id && b.currency === 'EUR');
+  const breaks = p.price_breaks.filter((b) => !b.variant_id && b.currency === 'EUR' && oneOff(b));
   const breakTable = isSite ? '' : `<div><h2 class="title">${t('product.price_breaks')}</h2><div class="table-scroll"><table class="spec spec--data" data-break-table><thead><tr><th scope="col">${t('product.quantity')}</th><th scope="col">${t('product.unit_price')}</th></tr></thead><tbody>${breaks
     .map((b) => `<tr data-min="${b.min_quantity}"><th scope="row" class="num">${b.min_quantity}+</th><td>${ctx.money(b.unit_amount)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">${t('product.above_max', { max: p.max_online_quantity })} <a href="${url('/contact/')}" data-quote>${t('cta.quote')}</a></p></div>`;
   const countries = site.shipCountries.map((c) => ctx.countryName(c)).sort((a, b) => a.localeCompare(b, ctx.language.locale)).join(', ');
@@ -258,6 +261,14 @@ function productPage(ctx, p) {
       ${isSite ? (p.demo_url ? `<a class="btn btn--outline" href="${esc(p.demo_url)}" target="_blank" rel="noopener noreferrer">${t('product.view_demo')} ${icon.external}<span class="sr-only">${t('common.new_tab')}</span></a>` : `<p class="small muted">${t('product.demo_soon')}</p>`) : ''}
       ${quoteBtn(ctx)}
     </div>
+    ${plans.length ? `<div class="panel stack" data-plan>
+      <h2 class="title">${t('product.plan_title')}</h2><p class="small">${t('product.plan_text')}</p>
+      <fieldset class="field"><legend class="label">${t('product.plan_billing')}</legend><div class="radio-row">${plans.map((b, i) => `<label class="radio-pill"><input type="radio" name="plan_billing" value="${b.billing}"${i === 0 ? ' checked' : ''}><span>${t(`product.plan_${b.billing}`, { price: ctx.money(b.unit_amount) })}</span></label>`).join('')}</div></fieldset>
+      <div class="field"><label class="label" for="plan-country">${t('product.plan_country')}</label><select class="select" id="plan-country"><option value="">${t('cart.choose_country')}</option>${site.shipCountries.map((c) => [c, ctx.countryName(c)]).sort((a, b) => a[1].localeCompare(b[1], ctx.language.locale)).map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join('')}</select></div>
+      ${isSite ? `<label class="check"><input type="checkbox" data-plan-waiver><span>${t('cart.waiver')}</span></label>` : ''}
+      <p class="field-error" data-plan-error role="alert" hidden>${icon.alert}<span></span></p>
+      <button class="btn btn--secondary" type="button" data-plan-start>${t('product.plan_start')}</button>
+    </div>` : ''}
     <div class="field" data-back-in-stock hidden><label class="label" for="bis-email">${t('product.back_in_stock')}</label><div class="row"><input class="input" id="bis-email" type="email" autocomplete="email" placeholder="${t('form.email_placeholder')}"><button class="btn btn--outline" type="button" data-bis-submit>${t('product.notify_me')}</button></div><p class="field-hint" data-bis-status role="status"></p></div>
   </form>
 </div></section>
@@ -267,7 +278,7 @@ function productPage(ctx, p) {
     <p class="small muted">${isSite ? t('product.website_withdrawal') : t('product.returns_line')} <a href="${url('/help/shipping/')}">${t('footer.shipping')}</a> · <a href="${url('/help/returns/')}">${t('footer.returns')}</a></p></div>
 </div></section>
 ${related.length ? `<section class="section section--flush" aria-labelledby="related-title"><div class="wrap"><div class="section-head"><h2 class="display-md" id="related-title">${t('product.related')}</h2></div><div class="product-grid">${related.map((r) => productCard(ctx, r)).join('\n')}</div></div></section>` : ''}`;
-  const prices = p.price_breaks.filter((b) => b.currency === 'EUR').map((b) => b.unit_amount);
+  const prices = p.price_breaks.filter((b) => b.currency === 'EUR' && oneOff(b)).map((b) => b.unit_amount);
   const inStock = isSite || p.variants.some((v) => v.stock > 0);
   const ld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.tr.name, sku: p.id, description: p.tr.short_description,
@@ -275,7 +286,7 @@ ${related.length ? `<section class="section section--flush" aria-labelledby="rel
     offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: (Math.min(...prices) / 100).toFixed(2), highPrice: (Math.max(...prices) / 100).toFixed(2), offerCount: p.variants.length, availability: `https://schema.org/${inStock ? 'InStock' : 'OutOfStock'}`, url: site.url + url(path) }
   };
   const data = { product: { id: p.id, type: p.type, name: p.tr.name, slug: p.slug, image: p.images[0]?.src || null, min: p.min_quantity, step: p.quantity_step, max: p.max_online_quantity, currency: 'EUR',
-    variants: p.variants.map((v) => ({ id: v.id, label: variantLabel(v) })), breaks: p.price_breaks.filter((b) => b.currency === 'EUR').map((b) => ({ v: b.variant_id || null, min: b.min_quantity, amount: b.unit_amount })) } };
+    variants: p.variants.map((v) => ({ id: v.id, label: variantLabel(v) })), plans: plans.map((b) => ({ billing: b.billing, amount: b.unit_amount })), breaks: p.price_breaks.filter((b) => b.currency === 'EUR' && oneOff(b)).map((b) => ({ v: b.variant_id || null, min: b.min_quantity, amount: b.unit_amount })) } };
   return { path, title: `${p.tr.name} | ${site.name}`, description: p.tr.short_description, index: true, nav: 'shop', orange: 'page', body, jsonld: [bc.ld, ld], scripts: ['product.js', 'shop.js'], data };
 }
 
@@ -313,6 +324,7 @@ function cart(ctx) {
       <button class="btn btn--primary btn--block" type="button" data-checkout>${t('cart.check_out')}</button>
       <a class="btn btn--outline btn--block" href="${url('/shop/')}">${t('cart.continue')}</a>
       <p class="small muted">${t('cart.legal_before')} <a href="${url('/legal/terms-of-sale/')}">${t('footer.terms')}</a>, <a href="${url('/help/returns/')}">${t('footer.returns')}</a>, <a href="${url('/legal/privacy/')}">${t('footer.privacy')}</a>. ${t('cart.pay_on_stripe')}</p>
+      <p class="small muted">${t('cart.payments_soon')} <span class="tag tag--steel">MIR</span> <span class="tag tag--steel">Yandex Pay</span> <span class="tag tag--steel">SBP</span></p>
     </aside>
   </div>
 </div></section>`;
@@ -402,7 +414,7 @@ function notFound(ctx) {
 }
 
 export function allPages(ctx) {
-  return [home(ctx), about(ctx), contact(ctx), ...shopPages(ctx), ...ctx.products.map((p) => productPage(ctx, p)), cart(ctx), ...checkoutPages(ctx), signIn(ctx), admin(ctx), ...textPages(ctx), notFound(ctx)];
+  return [home(ctx), about(ctx), contact(ctx), ...shopPages(ctx), ...ctx.products.map((p) => productPage(ctx, p)), cart(ctx), ...checkoutPages(ctx), ...accountAndAdminPages(ctx), ...textPages(ctx), notFound(ctx)];
 }
 
 export { logo };

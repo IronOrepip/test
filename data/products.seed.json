@@ -16,28 +16,87 @@
       "dispatch_days": 2,
       "weight_grams": 6,
       "tax_code": "txcd_99999999",
-      "regions": ["eu_eea", "uk"],
-      "customs": { "hs_code": "TODO", "origin": "TODO" },
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "customs": {
+        "hs_code": "TODO",
+        "origin": "TODO"
+      },
       "images": [],
       "translations": {
         "en": {
           "name": "NFC card, white PVC",
           "short_description": "Blank white NFC card in standard bank-card size, ready to program.",
           "description": "A blank white PVC card with an NFC chip inside. Program it with a phone to open a link, share contact details or connect to Wi-Fi. Size 85.6 x 54 mm. Choose the chip by how much memory you need."
+        },
+        "it": {
+          "name": "Card NFC, PVC bianco",
+          "short_description": "Card NFC bianca vergine, formato carta di credito, pronta da programmare.",
+          "description": "Una card in PVC bianco con chip NFC. Programmala con il telefono per aprire un link, condividere un biglietto da visita o collegarsi al Wi-Fi. Misura 85,6 x 54 mm. Scegli il chip in base alla memoria che ti serve."
         }
       },
       "variants": [
-        { "id": "NFC-CARD-PVC-213", "options": { "chip": "NTAG213" }, "stock": 500, "sort": 1 },
-        { "id": "NFC-CARD-PVC-215", "options": { "chip": "NTAG215" }, "stock": 300, "sort": 2 },
-        { "id": "NFC-CARD-PVC-216", "options": { "chip": "NTAG216" }, "stock": 120, "sort": 3 }
+        {
+          "id": "NFC-CARD-PVC-213",
+          "options": {
+            "chip": "NTAG213"
+          },
+          "stock": 500,
+          "sort": 1
+        },
+        {
+          "id": "NFC-CARD-PVC-215",
+          "options": {
+            "chip": "NTAG215"
+          },
+          "stock": 300,
+          "sort": 2
+        },
+        {
+          "id": "NFC-CARD-PVC-216",
+          "options": {
+            "chip": "NTAG216"
+          },
+          "stock": 120,
+          "sort": 3
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 1, "unit_amount": 120 },
-        { "currency": "EUR", "min_quantity": 25, "unit_amount": 95 },
-        { "currency": "EUR", "min_quantity": 100, "unit_amount": 75 },
-        { "currency": "EUR", "variant_id": "NFC-CARD-PVC-216", "min_quantity": 1, "unit_amount": 190 },
-        { "currency": "EUR", "variant_id": "NFC-CARD-PVC-216", "min_quantity": 25, "unit_amount": 160 },
-        { "currency": "EUR", "variant_id": "NFC-CARD-PVC-216", "min_quantity": 100, "unit_amount": 135 }
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 120
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 25,
+          "unit_amount": 95
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 100,
+          "unit_amount": 75
+        },
+        {
+          "currency": "EUR",
+          "variant_id": "NFC-CARD-PVC-216",
+          "min_quantity": 1,
+          "unit_amount": 190
+        },
+        {
+          "currency": "EUR",
+          "variant_id": "NFC-CARD-PVC-216",
+          "min_quantity": 25,
+          "unit_amount": 160
+        },
+        {
+          "currency": "EUR",
+          "variant_id": "NFC-CARD-PVC-216",
+          "min_quantity": 100,
+          "unit_amount": 135
+        }
       ]
     },
     {
@@ -55,26 +114,72 @@
       "dispatch_days": 2,
       "weight_grams": 1,
       "tax_code": "txcd_99999999",
-      "regions": ["eu_eea", "uk"],
-      "customs": { "hs_code": "TODO", "origin": "TODO" },
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "customs": {
+        "hs_code": "TODO",
+        "origin": "TODO"
+      },
       "images": [
-        { "src": "/assets/img/samples/nfc-stickers.webp", "width": 1200, "height": 900, "sample": true, "alt": { "en": "Sample photo: assorted square and round NFC stickers on a white table" } }
+        {
+          "src": "/assets/img/samples/nfc-stickers.webp",
+          "width": 1200,
+          "height": 900,
+          "sample": true,
+          "alt": {
+            "en": "Sample photo: assorted square and round NFC stickers on a white table",
+            "it": "Foto di esempio: adesivi NFC quadrati e tondi assortiti su un tavolo bianco"
+          }
+        }
       ],
       "translations": {
         "en": {
           "name": "NFC sticker, 25 mm round",
           "short_description": "Self-adhesive NFC sticker, 25 mm across, sold in tens.",
           "description": "A thin self-adhesive NFC sticker for menus, counters, packaging and posters. 25 mm across. Do not stick it directly on metal: the signal will not read."
+        },
+        "it": {
+          "name": "Adesivo NFC, tondo 25 mm",
+          "short_description": "Adesivo NFC da 25 mm di diametro, venduto a decine.",
+          "description": "Un adesivo NFC sottile per menu, banconi, confezioni e locandine. 25 mm di diametro. Non incollarlo direttamente sul metallo: il segnale non viene letto."
         }
       },
       "variants": [
-        { "id": "NFC-STICKER-25-213", "options": { "chip": "NTAG213" }, "stock": 2000, "sort": 1 },
-        { "id": "NFC-STICKER-25-215", "options": { "chip": "NTAG215" }, "stock": 30, "sort": 2 }
+        {
+          "id": "NFC-STICKER-25-213",
+          "options": {
+            "chip": "NTAG213"
+          },
+          "stock": 2000,
+          "sort": 1
+        },
+        {
+          "id": "NFC-STICKER-25-215",
+          "options": {
+            "chip": "NTAG215"
+          },
+          "stock": 30,
+          "sort": 2
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 10, "unit_amount": 60 },
-        { "currency": "EUR", "min_quantity": 50, "unit_amount": 45 },
-        { "currency": "EUR", "min_quantity": 200, "unit_amount": 35 }
+        {
+          "currency": "EUR",
+          "min_quantity": 10,
+          "unit_amount": 60
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 50,
+          "unit_amount": 45
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 200,
+          "unit_amount": 35
+        }
       ]
     },
     {
@@ -92,24 +197,61 @@
       "dispatch_days": 3,
       "weight_grams": 90,
       "tax_code": "txcd_99999999",
-      "regions": ["eu_eea", "uk"],
-      "customs": { "hs_code": "TODO", "origin": "TODO" },
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "customs": {
+        "hs_code": "TODO",
+        "origin": "TODO"
+      },
       "images": [],
       "translations": {
         "en": {
           "name": "NFC table stand",
           "short_description": "Acrylic stand with an NFC chip, for tables, counters and reception desks.",
           "description": "A small acrylic stand with an NFC chip inside. Guests tap it with a phone to open your menu, your review page or your Wi-Fi. Size 90 x 90 mm."
+        },
+        "it": {
+          "name": "Espositore NFC da tavolo",
+          "short_description": "Espositore in acrilico con chip NFC, per tavoli, banconi e reception.",
+          "description": "Un piccolo espositore in acrilico con chip NFC. Gli ospiti lo toccano con il telefono per aprire il tuo menu, la pagina delle recensioni o il Wi-Fi. Misura 90 x 90 mm."
         }
       },
       "variants": [
-        { "id": "NFC-STAND-ACR-BLK", "options": { "colour": "Black" }, "stock": 40, "sort": 1 },
-        { "id": "NFC-STAND-ACR-WHT", "options": { "colour": "White" }, "stock": 0, "sort": 2 }
+        {
+          "id": "NFC-STAND-ACR-BLK",
+          "options": {
+            "colour": "Black"
+          },
+          "stock": 40,
+          "sort": 1
+        },
+        {
+          "id": "NFC-STAND-ACR-WHT",
+          "options": {
+            "colour": "White"
+          },
+          "stock": 0,
+          "sort": 2
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 1, "unit_amount": 990 },
-        { "currency": "EUR", "min_quantity": 10, "unit_amount": 850 },
-        { "currency": "EUR", "min_quantity": 50, "unit_amount": 720 }
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 990
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 10,
+          "unit_amount": 850
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 50,
+          "unit_amount": 720
+        }
       ]
     },
     {
@@ -127,25 +269,64 @@
       "dispatch_days": 2,
       "weight_grams": 5,
       "tax_code": "txcd_99999999",
-      "regions": ["eu_eea", "uk"],
-      "customs": { "hs_code": "TODO", "origin": "TODO" },
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "customs": {
+        "hs_code": "TODO",
+        "origin": "TODO"
+      },
       "images": [
-        { "src": "/assets/img/samples/nfc-tag.webp", "width": 1200, "height": 900, "sample": true, "alt": { "en": "Sample photo: round black epoxy NFC tag with a key ring hole" } }
+        {
+          "src": "/assets/img/samples/nfc-tag.webp",
+          "width": 1200,
+          "height": 900,
+          "sample": true,
+          "alt": {
+            "en": "Sample photo: round black epoxy NFC tag with a key ring hole",
+            "it": "Foto di esempio: tag NFC tondo nero in resina con foro per portachiavi"
+          }
+        }
       ],
       "translations": {
         "en": {
           "name": "NFC epoxy tag",
           "short_description": "Round epoxy-coated NFC tag with a hole for a key ring.",
           "description": "A round NFC tag with a hard epoxy coating and a hole for a key ring or cord. 30 mm across. Water resistant."
+        },
+        "it": {
+          "name": "Tag NFC in resina",
+          "short_description": "Tag NFC tondo rivestito in resina, con foro per portachiavi.",
+          "description": "Un tag NFC tondo con rivestimento rigido in resina e un foro per portachiavi o cordino. 30 mm di diametro. Resistente all'acqua."
         }
       },
       "variants": [
-        { "id": "NFC-TAG-EPOXY-BLK", "options": { "colour": "Black" }, "stock": 150, "sort": 1 }
+        {
+          "id": "NFC-TAG-EPOXY-BLK",
+          "options": {
+            "colour": "Black"
+          },
+          "stock": 150,
+          "sort": 1
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 1, "unit_amount": 250 },
-        { "currency": "EUR", "min_quantity": 25, "unit_amount": 190 },
-        { "currency": "EUR", "min_quantity": 100, "unit_amount": 150 }
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 250
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 25,
+          "unit_amount": 190
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 100,
+          "unit_amount": 150
+        }
       ]
     },
     {
@@ -161,24 +342,57 @@
       "max_online_quantity": 1,
       "dispatch_days": 5,
       "tax_code": "txcd_20030000",
-      "regions": ["eu_eea", "uk"],
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
       "demo_url": null,
-      "setup_fields": ["business_name", "logo", "texts", "photos", "domain"],
+      "setup_fields": [
+        "business_name",
+        "logo",
+        "texts",
+        "photos",
+        "domain"
+      ],
       "images": [
-        { "src": "/assets/img/samples/workspace.webp", "width": 1200, "height": 900, "sample": true, "alt": { "en": "Sample photo: a laptop, a notebook and a coffee on a wooden table" } }
+        {
+          "src": "/assets/img/samples/workspace.webp",
+          "width": 1200,
+          "height": 900,
+          "sample": true,
+          "alt": {
+            "en": "Sample photo: a laptop, a notebook and a coffee on a wooden table",
+            "it": "Foto di esempio: un portatile, un quaderno e un caffè su un tavolo di legno"
+          }
+        }
       ],
       "translations": {
         "en": {
           "name": "Restaurant menu website",
           "short_description": "A ready-made website with your menu, opening hours and contact details, set up for you.",
           "description": "A ready-made one-page website for a restaurant, bar or cafe. After you pay, you send us your details and we set the site up for you. You review it and approve it before it goes live."
+        },
+        "it": {
+          "name": "Sito web con menu per ristoranti",
+          "short_description": "Un sito web pronto con menu, orari e contatti, configurato per te.",
+          "description": "Un sito pronto di una pagina per ristoranti, bar o caffè. Dopo il pagamento ci invii i tuoi dati e configuriamo il sito per te. Lo controlli e lo approvi prima che vada online."
         }
       },
       "variants": [
-        { "id": "WEB-MENU-STD", "options": {}, "stock": null, "sort": 1 }
+        {
+          "id": "WEB-MENU-STD",
+          "options": {},
+          "stock": null,
+          "sort": 1
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 1, "unit_amount": 49000, "billing": "one_off" }
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 49000,
+          "billing": "one_off"
+        }
       ]
     },
     {
@@ -194,22 +408,176 @@
       "max_online_quantity": 1,
       "dispatch_days": 7,
       "tax_code": "txcd_20030000",
-      "regions": ["eu_eea", "uk"],
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
       "demo_url": null,
-      "setup_fields": ["business_name", "logo", "texts", "photos", "domain"],
+      "setup_fields": [
+        "business_name",
+        "logo",
+        "texts",
+        "photos",
+        "domain"
+      ],
       "images": [],
       "translations": {
         "en": {
           "name": "Shop front website",
           "short_description": "A ready-made website that presents your shop, your products and how to find you.",
           "description": "A ready-made website of up to five pages for a shop or a professional. After you pay, you send us your details and we set the site up for you. You review it and approve it before it goes live."
+        },
+        "it": {
+          "name": "Sito web vetrina",
+          "short_description": "Un sito web pronto che presenta il tuo negozio, i tuoi prodotti e dove trovarti.",
+          "description": "Un sito pronto fino a cinque pagine per un negozio o un professionista. Dopo il pagamento ci invii i tuoi dati e configuriamo il sito per te. Lo controlli e lo approvi prima che vada online."
         }
       },
       "variants": [
-        { "id": "WEB-SHOPFRONT-STD", "options": {}, "stock": null, "sort": 1 }
+        {
+          "id": "WEB-SHOPFRONT-STD",
+          "options": {},
+          "stock": null,
+          "sort": 1
+        }
       ],
       "price_breaks": [
-        { "currency": "EUR", "min_quantity": 1, "unit_amount": 69000, "billing": "one_off" }
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 69000,
+          "billing": "one_off"
+        }
+      ]
+    },
+    {
+      "id": "NFC-TAG-PERSONAL",
+      "slug": "personalised-nfc-tag",
+      "type": "standard",
+      "category": "souvenirs",
+      "featured": true,
+      "active": true,
+      "sort": 45,
+      "min_quantity": 1,
+      "quantity_step": 1,
+      "max_online_quantity": 200,
+      "low_stock_threshold": 10,
+      "dispatch_days": 5,
+      "weight_grams": 8,
+      "tax_code": "txcd_99999999",
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "customs": {
+        "hs_code": "TODO",
+        "origin": "TODO"
+      },
+      "images": [],
+      "translations": {
+        "en": {
+          "name": "Personalised NFC tag",
+          "short_description": "An NFC tag set up with your link, menu or contact card. One-off, or with a plan if you want us to keep it up to date.",
+          "description": "We program the tag with what you need: a link, a digital menu, a review page or a contact card. Buy it once, or take the personalisation plan and we change what the tag opens whenever you ask."
+        },
+        "it": {
+          "name": "Tag NFC personalizzato",
+          "short_description": "Un tag NFC configurato con il tuo link, menu o biglietto da visita. Una tantum, o con un abbonamento se vuoi che lo teniamo aggiornato.",
+          "description": "Programmiamo il tag con ciò che ti serve: un link, un menu digitale, una pagina di recensioni o un biglietto da visita. Compralo una volta, oppure scegli l'abbonamento di personalizzazione e cambiamo ciò che il tag apre ogni volta che ce lo chiedi."
+        }
+      },
+      "variants": [
+        {
+          "id": "NFC-TAG-PERSONAL-STD",
+          "options": {},
+          "stock": 100,
+          "sort": 1
+        }
+      ],
+      "price_breaks": [
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 2900,
+          "billing": "one_off"
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 490,
+          "billing": "monthly"
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 4900,
+          "billing": "yearly"
+        }
+      ]
+    },
+    {
+      "id": "WEB-CARE",
+      "slug": "website-management",
+      "type": "website",
+      "category": "digital",
+      "featured": true,
+      "active": true,
+      "sort": 55,
+      "min_quantity": 1,
+      "quantity_step": 1,
+      "max_online_quantity": 1,
+      "dispatch_days": 3,
+      "tax_code": "txcd_20030000",
+      "regions": [
+        "eu_eea",
+        "uk"
+      ],
+      "demo_url": null,
+      "setup_fields": [
+        "business_name",
+        "domain",
+        "texts"
+      ],
+      "images": [],
+      "translations": {
+        "en": {
+          "name": "Website management",
+          "short_description": "We look after your website: updates, backups, security checks and small content changes. One-off, or as a monthly or yearly plan.",
+          "description": "One-off: we check and update your website once, fix what we find and send you a short report. Plan: we do this every month and make small content changes when you ask."
+        },
+        "it": {
+          "name": "Gestione del sito web",
+          "short_description": "Ci occupiamo del tuo sito: aggiornamenti, backup, controlli di sicurezza e piccole modifiche ai contenuti. Una tantum, o come abbonamento mensile o annuale.",
+          "description": "Una tantum: controlliamo e aggiorniamo il tuo sito una volta, sistemiamo ciò che troviamo e ti inviamo un breve resoconto. Abbonamento: lo facciamo ogni mese e apportiamo piccole modifiche ai contenuti quando ce lo chiedi."
+        }
+      },
+      "variants": [
+        {
+          "id": "WEB-CARE-STD",
+          "options": {},
+          "stock": null,
+          "sort": 1
+        }
+      ],
+      "price_breaks": [
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 19000,
+          "billing": "one_off"
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 3900,
+          "billing": "monthly"
+        },
+        {
+          "currency": "EUR",
+          "min_quantity": 1,
+          "unit_amount": 39000,
+          "billing": "yearly"
+        }
       ]
     }
   ]

@@ -17,9 +17,17 @@
     "admin": "Orders (admin)",
     "language": "Language",
     "open_menu": "Open menu",
-    "close_menu": "Close menu"
+    "close_menu": "Close menu",
+    "account": "My account",
+    "orders": "My orders",
+    "track": "Track my order",
+    "sign_up": "Create account",
+    "language_soon": "coming soon"
   },
-  "common": { "close": "Close", "new_tab": "(opens in a new tab)" },
+  "common": {
+    "close": "Close",
+    "new_tab": "(opens in a new tab)"
+  },
   "cta": {
     "quote": "Request a quote",
     "title": "Tell us what your business needs.",
@@ -66,16 +74,41 @@
     "withdrawal": "Withdrawal form",
     "privacy": "Privacy",
     "linkedin": "NOVA on LinkedIn (opens in a new tab)",
-    "x": "NOVA on X (opens in a new tab)"
+    "x": "NOVA on X (opens in a new tab)",
+    "track": "Track my order",
+    "account": "My account",
+    "news_title": "NOVA news",
+    "news_text": "News and offers, about once a month. You can unsubscribe at any time.",
+    "news_email": "Your email",
+    "news_submit": "Sign up"
   },
   "categories": {
-    "nfc-cards": { "name": "NFC cards", "lead": "Blank NFC cards, ready to program." },
-    "nfc-stands": { "name": "NFC stands", "lead": "NFC stands for tables, counters and reception desks." },
-    "nfc-stickers": { "name": "NFC stickers", "lead": "Self-adhesive NFC stickers for menus, packaging and posters." },
-    "souvenirs": { "name": "Souvenirs", "lead": "NFC tags and small goods to sell or give to guests." },
-    "digital": { "name": "Ready-made websites", "lead": "Websites we set up for you with your content." }
+    "nfc-cards": {
+      "name": "NFC cards",
+      "lead": "Blank NFC cards, ready to program."
+    },
+    "nfc-stands": {
+      "name": "NFC stands",
+      "lead": "NFC stands for tables, counters and reception desks."
+    },
+    "nfc-stickers": {
+      "name": "NFC stickers",
+      "lead": "Self-adhesive NFC stickers for menus, packaging and posters."
+    },
+    "souvenirs": {
+      "name": "Souvenirs",
+      "lead": "NFC tags and small goods to sell or give to guests."
+    },
+    "digital": {
+      "name": "Ready-made websites",
+      "lead": "Websites we set up for you with your content."
+    }
   },
-  "options": { "chip": "Chip", "colour": "Colour", "size": "Size" },
+  "options": {
+    "chip": "Chip",
+    "colour": "Colour",
+    "size": "Size"
+  },
   "setup_fields": {
     "business_name": "Your business name",
     "logo": "Your logo (PNG, JPG, SVG or PDF)",
@@ -91,7 +124,13 @@
     "shop_cta": "Shop NFC products",
     "about_cta": "About us",
     "quick_label": "What we do",
-    "tags": ["Product sourcing", "Supply", "Website design", "IT management", "B2B partnerships"]
+    "tags": [
+      "Product sourcing",
+      "Supply",
+      "Website design",
+      "IT management",
+      "B2B partnerships"
+    ]
   },
   "discover": {
     "eyebrow": "Shop",
@@ -108,10 +147,28 @@
     "title": "Our services",
     "lead": "Four ways businesses work with us.",
     "items": [
-      { "title": "Product sourcing and supply", "text": "Tell us what you need, how many and your budget. We find manufacturers, compare quotes, check samples and manage delivery to your business.", "chips": ["Retail stock", "Hospitality supplies", "Smart devices", "Custom branded goods"] },
-      { "title": "Website design", "text": "Custom websites designed around your brand, or a ready-made template set up with your content when you need to launch fast." },
-      { "title": "Website and IT management", "text": "We look after the technical side for you, from setting up business email to keeping your website running." },
-      { "title": "B2B partnerships", "text": "Already have suppliers? We handle the talks, the orders and the shipping with them for you." }
+      {
+        "title": "Product sourcing and supply",
+        "text": "Tell us what you need, how many and your budget. We find manufacturers, compare quotes, check samples and manage delivery to your business.",
+        "chips": [
+          "Retail stock",
+          "Hospitality supplies",
+          "Smart devices",
+          "Custom branded goods"
+        ]
+      },
+      {
+        "title": "Website design",
+        "text": "Custom websites designed around your brand, or a ready-made template set up with your content when you need to launch fast."
+      },
+      {
+        "title": "Website and IT management",
+        "text": "We look after the technical side for you, from setting up business email to keeping your website running."
+      },
+      {
+        "title": "B2B partnerships",
+        "text": "Already have suppliers? We handle the talks, the orders and the shipping with them for you."
+      }
     ]
   },
   "segments": {
@@ -119,9 +176,18 @@
     "title": "Built for businesses that serve people",
     "lead": "Three kinds of businesses across Europe work with us.",
     "items": [
-      { "title": "Retail and commerce", "text": "Stock and branded goods to sell, and a website that brings customers through the door." },
-      { "title": "Hospitality and food service", "text": "Supplies and smart guest tech for places that welcome people, and a website that shows them at their best." },
-      { "title": "Businesses and professionals", "text": "A professional website, business email and IT that keep working, so you can focus on your clients." }
+      {
+        "title": "Retail and commerce",
+        "text": "Stock and branded goods to sell, and a website that brings customers through the door."
+      },
+      {
+        "title": "Hospitality and food service",
+        "text": "Supplies and smart guest tech for places that welcome people, and a website that shows them at their best."
+      },
+      {
+        "title": "Businesses and professionals",
+        "text": "A professional website, business email and IT that keep working, so you can focus on your clients."
+      }
     ]
   },
   "promises": {
@@ -130,10 +196,22 @@
     "lead": "We are new, so we cannot show you years of reviews yet. Here is what we do on every order, so you can judge us on that.",
     "more": "How we work",
     "items": [
-      { "title": "We test before you pay for the order", "text": "We order samples first and check them ourselves. Smart devices get tested on arrival, before they go to you." },
-      { "title": "Your money is protected", "text": "We pay suppliers through protected payment services that refund the order if the goods do not arrive or do not match the agreement." },
-      { "title": "One contact, start to finish", "text": "The person who quotes your order is the person who tracks it and answers when you call." },
-      { "title": "Your website, looked after", "text": "The team that designs your website keeps it running, so a change, a new email account or an update goes through the same person." }
+      {
+        "title": "We test before you pay for the order",
+        "text": "We order samples first and check them ourselves. Smart devices get tested on arrival, before they go to you."
+      },
+      {
+        "title": "Your money is protected",
+        "text": "We pay suppliers through protected payment services that refund the order if the goods do not arrive or do not match the agreement."
+      },
+      {
+        "title": "One contact, start to finish",
+        "text": "The person who quotes your order is the person who tracks it and answers when you call."
+      },
+      {
+        "title": "Your website, looked after",
+        "text": "The team that designs your website keeps it running, so a change, a new email account or an update goes through the same person."
+      }
     ]
   },
   "steps": {
@@ -141,10 +219,22 @@
     "title": "From your request to your door",
     "foot": "Start with one product. We will tell you what it costs to bring it here.",
     "items": [
-      { "title": "Request a quote.", "text": "Tell us the product, how many and when you need it." },
-      { "title": "Approve the sample.", "text": "We source it and send you photos of the sample to approve." },
-      { "title": "We handle the logistics.", "text": "We place the order, secure the payment and arrange shipping and customs." },
-      { "title": "Delivered.", "text": "The order arrives at your business." }
+      {
+        "title": "Request a quote.",
+        "text": "Tell us the product, how many and when you need it."
+      },
+      {
+        "title": "Approve the sample.",
+        "text": "We source it and send you photos of the sample to approve."
+      },
+      {
+        "title": "We handle the logistics.",
+        "text": "We place the order, secure the payment and arrange shipping and customs."
+      },
+      {
+        "title": "Delivered.",
+        "text": "The order arrives at your business."
+      }
     ]
   },
   "about": {
@@ -159,13 +249,32 @@
       "We are a new company, started in October 2026. You deal with one person from the first quote to the delivery."
     ],
     "facts_label": "Key facts",
-    "facts": [["Started", "October 2026"], ["Serving", "Businesses across Europe"], ["Contact", "One person per client"]],
+    "facts": [
+      [
+        "Started",
+        "October 2026"
+      ],
+      [
+        "Serving",
+        "Businesses across Europe"
+      ],
+      [
+        "Contact",
+        "One person per client"
+      ]
+    ],
     "faq_eyebrow": "FAQ",
     "faq_title": "Questions businesses ask us",
     "faq_text": "Your question is not here? Ask it with your quote request and we will answer it there.",
     "faq": [
-      { "q": "Can I see a product before ordering in quantity?", "a": "Yes. We send you photos of the sample first, so you can approve it before the full order." },
-      { "q": "Can I buy NFC products without a quote?", "a": "Yes. NFC products held in stock can be ordered in the shop, up to 200 pieces per product. For more, request a quote." }
+      {
+        "q": "Can I see a product before ordering in quantity?",
+        "a": "Yes. We send you photos of the sample first, so you can approve it before the full order."
+      },
+      {
+        "q": "Can I buy NFC products without a quote?",
+        "a": "Yes. NFC products held in stock can be ordered in the shop, up to 200 pieces per product. For more, request a quote."
+      }
     ]
   },
   "contact": {
@@ -240,7 +349,14 @@
     "website_withdrawal": "Because we start work at your request, you lose your right of withdrawal once the website is delivered.",
     "returns_line": "Returns within 14 days of delivery, unused and in the original packaging.",
     "related": "Related products",
-    "view_image": "Show image {n}"
+    "view_image": "Show image {n}",
+    "plan_title": "Prefer a plan?",
+    "plan_text": "Pay monthly or yearly instead. A plan needs an account, so you can manage or cancel it at any time. Cancelling takes effect at the end of the paid period.",
+    "plan_monthly": "{price} per month",
+    "plan_yearly": "{price} per year",
+    "plan_billing": "Billing",
+    "plan_country": "Billing country",
+    "plan_start": "Start plan"
   },
   "cart": {
     "title": "Cart",
@@ -266,7 +382,8 @@
     "news_optin": "Send me news and offers by email. Optional.",
     "soon": "Shop opening soon. Online payment is not switched on yet. To order now, request a quote.",
     "legal_before": "Before you pay, read our",
-    "pay_on_stripe": "Payment is taken on Stripe's secure page, where you accept the terms and see the final VAT."
+    "pay_on_stripe": "Payment is taken on Stripe's secure page, where you accept the terms and see the final VAT.",
+    "payments_soon": "Coming soon for buyers in Russia:"
   },
   "success": {
     "meta_title": "Order status",
@@ -280,7 +397,7 @@
     "total": "Total paid",
     "email_note": "A confirmation email is on its way. Keep your order number for any question.",
     "website_note": "For your website, we will email you a form to send us your details.",
-    "account_note": "Customer accounts open soon. You will be able to create one with this email address and see this order."
+    "account_note": "You can create an account with this email address to see this order and download the invoice."
   },
   "cancelled": {
     "eyebrow": "Checkout",
@@ -290,9 +407,30 @@
   },
   "auth": {
     "sign_in_title": "Sign in",
-    "sign_in_lead": "Customer accounts open soon. You never need an account to order: guest checkout is always available.",
+    "sign_in_lead": "Sign in to see your orders and invoices. You never need an account to order: guest checkout is always available.",
     "password": "Password",
-    "sign_in": "Sign in"
+    "sign_in": "Sign in",
+    "google": "Sign in with Google",
+    "apple": "Sign in with Apple",
+    "or": "or",
+    "forgot": "Forgot your password?",
+    "no_account": "No account yet?",
+    "create": "Create an account",
+    "link_title": "Sign in without a password",
+    "link_text": "We email you a link that signs you in once.",
+    "link_send": "Email me a sign-in link",
+    "sign_up_title": "Create an account",
+    "sign_up_lead": "See your orders, download invoices and save your addresses.",
+    "password_hint": "At least 10 characters.",
+    "news_optin": "Send me news and offers by email. Optional.",
+    "sign_up": "Create account",
+    "have_account": "Already have an account?",
+    "reset_title": "Reset your password",
+    "reset_lead": "Enter the email address of your account. We email you a link to choose a new password.",
+    "reset_send": "Email me a reset link",
+    "new_password_title": "Choose a new password",
+    "new_password": "New password",
+    "save_password": "Save password"
   },
   "admin": {
     "eyebrow": "Admin",
@@ -308,9 +446,49 @@
     "col_items": "Items",
     "col_total": "Total",
     "col_payment": "Payment",
-    "phase_note": "Order detail, status changes, tracking, stock and CSV export come with phase 2. Refunds are made in the Stripe dashboard."
+    "phase_note": "Refunds are made in the Stripe dashboard; the order updates by itself.",
+    "stock": "Stock",
+    "export": "Export CSV",
+    "back": "All orders",
+    "customer": "Customer",
+    "ship_to": "Deliver to",
+    "bill_to": "Billing address",
+    "items": "Items",
+    "payment": "Payment",
+    "change_status": "Status",
+    "tracking_number": "Tracking number",
+    "carrier": "Carrier",
+    "tracking_url": "Tracking link (https)",
+    "preview_url": "Preview link (https)",
+    "save": "Save",
+    "notes": "Internal notes",
+    "add_note": "Add note",
+    "log": "Status history",
+    "emails": "Emails",
+    "resend": "Resend",
+    "setup": "Website details",
+    "no_setup": "No details sent yet.",
+    "stock_title": "Stock",
+    "col_variant": "Variant",
+    "col_stock": "In stock",
+    "col_reserved": "Reserved",
+    "col_available": "Available",
+    "low": "Low",
+    "export_from": "From",
+    "export_to": "To",
+    "export_hint": "Paid and later orders, amounts in euros, for the accountant.",
+    "mfa_title": "Two-step sign-in",
+    "mfa_text": "Enter the 6-digit code from your authenticator app.",
+    "mfa_code": "Code",
+    "mfa_verify": "Verify",
+    "mfa_setup": "Set up two-step sign-in",
+    "mfa_setup_text": "Add this key to an authenticator app (for example Google Authenticator), then enter the code it shows.",
+    "mfa_key": "Key"
   },
-  "notfound": { "title": "Page not found", "text": "The page may have moved. Try the home page or the shop." },
+  "notfound": {
+    "title": "Page not found",
+    "text": "The page may have moved. Try the home page or the shop."
+  },
   "docs": {
     "todo_banner": "TODO: placeholder text. Confirm with a lawyer before the shop goes live.",
     "help_shipping": {
@@ -318,11 +496,36 @@
       "title": "Shipping",
       "lead": "Where we deliver, what it costs and how long it takes.",
       "sections": [
-        { "h": "Where we deliver", "p": ["We deliver to the 27 countries of the European Union and to Norway, Iceland and Liechtenstein. If your country is not in the list at checkout, write to us."] },
-        { "h": "Cost", "p": ["Shipping is a flat rate per order, shown in the cart before you pay. TODO: confirm amounts. Ready-made websites have no shipping."] },
-        { "h": "Time", "p": ["Each product page shows how many working days we need to dispatch. Delivery then takes 3 to 7 working days. TODO: confirm."] },
-        { "h": "Tracking", "p": ["We email you the tracking number when your order ships."] },
-        { "h": "Large quantities", "p": ["You can order up to 200 pieces of a product online. For more, request a quote and we will price the order and the shipping together."] }
+        {
+          "h": "Where we deliver",
+          "p": [
+            "We deliver to the 27 countries of the European Union and to Norway, Iceland and Liechtenstein. If your country is not in the list at checkout, write to us."
+          ]
+        },
+        {
+          "h": "Cost",
+          "p": [
+            "Shipping is a flat rate per order, shown in the cart before you pay. TODO: confirm amounts. Ready-made websites have no shipping."
+          ]
+        },
+        {
+          "h": "Time",
+          "p": [
+            "Each product page shows how many working days we need to dispatch. Delivery then takes 3 to 7 working days. TODO: confirm."
+          ]
+        },
+        {
+          "h": "Tracking",
+          "p": [
+            "We email you the tracking number when your order ships."
+          ]
+        },
+        {
+          "h": "Large quantities",
+          "p": [
+            "You can order up to 200 pieces of a product online. For more, request a quote and we will price the order and the shipping together."
+          ]
+        }
       ]
     },
     "help_returns": {
@@ -330,10 +533,30 @@
       "title": "Returns",
       "lead": "How to return a product and what to expect.",
       "sections": [
-        { "h": "NFC products", "p": ["You can return NFC products within 14 days of delivery. They must be unused and in the original packaging. You pay the return shipping."] },
-        { "h": "Ready-made websites", "p": ["We start work on a website at your request, straight after payment. Once the website is delivered, the right of withdrawal ends. You confirm this with a tick box before you pay."] },
-        { "h": "Faulty goods", "p": ["Consumers keep the 2-year legal guarantee for faulty goods. Business buyers have no right of withdrawal, but can claim for faulty goods."] },
-        { "h": "How to start a return", "p": ["Write to orders@novaporto.eu with your order number. We reply with the return address. Refunds go back to the payment method you used."] }
+        {
+          "h": "NFC products",
+          "p": [
+            "You can return NFC products within 14 days of delivery. They must be unused and in the original packaging. You pay the return shipping."
+          ]
+        },
+        {
+          "h": "Ready-made websites",
+          "p": [
+            "We start work on a website at your request, straight after payment. Once the website is delivered, the right of withdrawal ends. You confirm this with a tick box before you pay."
+          ]
+        },
+        {
+          "h": "Faulty goods",
+          "p": [
+            "Consumers keep the 2-year legal guarantee for faulty goods. Business buyers have no right of withdrawal, but can claim for faulty goods."
+          ]
+        },
+        {
+          "h": "How to start a return",
+          "p": [
+            "Write to orders@novaporto.eu with your order number. We reply with the return address. Refunds go back to the payment method you used."
+          ]
+        }
       ]
     },
     "help_faq": {
@@ -341,12 +564,42 @@
       "title": "Questions and answers",
       "lead": "Short answers about ordering in the shop.",
       "sections": [
-        { "h": "Is there a minimum order?", "p": ["No. Some products are sold in steps, for example stickers in tens. The product page shows it."] },
-        { "h": "Do prices include VAT?", "p": ["No. Prices are shown excluding VAT. The VAT for your country is calculated on the payment page, before you pay. Businesses can enter a VAT number there."] },
-        { "h": "Do I need an account?", "p": ["No. You can always check out as a guest."] },
-        { "h": "How can I pay?", "p": ["By card, Apple Pay, Google Pay or Link, on Stripe's secure payment page. We never see or store your card details."] },
-        { "h": "Do I get an invoice?", "p": ["Yes. An invoice or receipt is created for every paid order."] },
-        { "h": "Can I order more than 200 pieces?", "p": ["Yes, with a quote. Use the Request a quote button on any page."] }
+        {
+          "h": "Is there a minimum order?",
+          "p": [
+            "No. Some products are sold in steps, for example stickers in tens. The product page shows it."
+          ]
+        },
+        {
+          "h": "Do prices include VAT?",
+          "p": [
+            "No. Prices are shown excluding VAT. The VAT for your country is calculated on the payment page, before you pay. Businesses can enter a VAT number there."
+          ]
+        },
+        {
+          "h": "Do I need an account?",
+          "p": [
+            "No. You can always check out as a guest."
+          ]
+        },
+        {
+          "h": "How can I pay?",
+          "p": [
+            "By card, Apple Pay, Google Pay or Link, on Stripe's secure payment page. We never see or store your card details."
+          ]
+        },
+        {
+          "h": "Do I get an invoice?",
+          "p": [
+            "Yes. An invoice or receipt is created for every paid order."
+          ]
+        },
+        {
+          "h": "Can I order more than 200 pieces?",
+          "p": [
+            "Yes, with a quote. Use the Request a quote button on any page."
+          ]
+        }
       ]
     },
     "legal_terms": {
@@ -354,12 +607,42 @@
       "title": "Terms of sale",
       "lead": "The terms that apply when you order in the shop.",
       "sections": [
-        { "h": "Seller", "p": ["TODO: legal name, registered address and VAT number of the company."] },
-        { "h": "Prices and payment", "p": ["Prices are shown excluding VAT. VAT is added at payment according to your country. Payment is taken by Stripe when you place the order."] },
-        { "h": "Delivery", "p": ["We deliver to the countries listed on the shipping page. Delivery times are estimates."] },
-        { "h": "Right of withdrawal", "p": ["Consumers can withdraw from a purchase of NFC products within 14 days of delivery, as described on the returns page. For ready-made websites the right of withdrawal ends once the website is delivered, when work started at your request."] },
-        { "h": "Guarantee", "p": ["Consumers have the 2-year legal guarantee for faulty goods. Business buyers have no right of withdrawal, only claims for faulty goods."] },
-        { "h": "Law and disputes", "p": ["TODO: governing law, court and consumer dispute resolution information."] }
+        {
+          "h": "Seller",
+          "p": [
+            "TODO: legal name, registered address and VAT number of the company."
+          ]
+        },
+        {
+          "h": "Prices and payment",
+          "p": [
+            "Prices are shown excluding VAT. VAT is added at payment according to your country. Payment is taken by Stripe when you place the order."
+          ]
+        },
+        {
+          "h": "Delivery",
+          "p": [
+            "We deliver to the countries listed on the shipping page. Delivery times are estimates."
+          ]
+        },
+        {
+          "h": "Right of withdrawal",
+          "p": [
+            "Consumers can withdraw from a purchase of NFC products within 14 days of delivery, as described on the returns page. For ready-made websites the right of withdrawal ends once the website is delivered, when work started at your request."
+          ]
+        },
+        {
+          "h": "Guarantee",
+          "p": [
+            "Consumers have the 2-year legal guarantee for faulty goods. Business buyers have no right of withdrawal, only claims for faulty goods."
+          ]
+        },
+        {
+          "h": "Law and disputes",
+          "p": [
+            "TODO: governing law, court and consumer dispute resolution information."
+          ]
+        }
       ]
     },
     "legal_withdrawal": {
@@ -367,9 +650,29 @@
       "title": "Model withdrawal form",
       "lead": "Fill in and send this form only if you want to withdraw from your order.",
       "sections": [
-        { "h": "To", "p": ["TODO: legal name and address of the company. Email: orders@novaporto.eu"] },
-        { "h": "Text of the form", "p": ["I hereby give notice that I withdraw from my contract of sale of the following goods:", "Ordered on / received on:", "Order number:", "Name of consumer:", "Address of consumer:", "Date:"] },
-        { "h": "How to send it", "p": ["Email the completed text to orders@novaporto.eu. We confirm that we received it."] }
+        {
+          "h": "To",
+          "p": [
+            "TODO: legal name and address of the company. Email: orders@novaporto.eu"
+          ]
+        },
+        {
+          "h": "Text of the form",
+          "p": [
+            "I hereby give notice that I withdraw from my contract of sale of the following goods:",
+            "Ordered on / received on:",
+            "Order number:",
+            "Name of consumer:",
+            "Address of consumer:",
+            "Date:"
+          ]
+        },
+        {
+          "h": "How to send it",
+          "p": [
+            "Email the completed text to orders@novaporto.eu. We confirm that we received it."
+          ]
+        }
       ]
     },
     "legal_privacy": {
@@ -377,11 +680,42 @@
       "title": "Privacy",
       "lead": "What data the shop uses and who processes it for us.",
       "sections": [
-        { "h": "Who is responsible", "p": ["TODO: legal name and address of the company. Contact: info@novaporto.eu"] },
-        { "h": "What we collect", "p": ["When you order: your name, email, delivery and billing address, VAT number if you give one, and what you ordered. We do not see or store card details."] },
-        { "h": "Processors", "p": ["These companies process data for us:"], "list": ["Stripe: payment, tax calculation, invoices and fraud prevention", "Supabase (EU region, Frankfurt): order and account database", "Resend: sending order emails", "Cloudflare: hosting, security and bot protection (Turnstile)"] },
-        { "h": "Cookies", "p": ["Necessary storage keeps your cart, your cookie choice and your session, and Stripe sets fraud-prevention cookies on its payment page. Analytics and marketing cookies are used only if you accept them in the cookie settings."] },
-        { "h": "Your rights", "p": ["You can ask for a copy of your data or for its deletion by writing to info@novaporto.eu. Invoices and order records are kept for the period the law requires."] }
+        {
+          "h": "Who is responsible",
+          "p": [
+            "TODO: legal name and address of the company. Contact: info@novaporto.eu"
+          ]
+        },
+        {
+          "h": "What we collect",
+          "p": [
+            "When you order: your name, email, delivery and billing address, VAT number if you give one, and what you ordered. We do not see or store card details."
+          ]
+        },
+        {
+          "h": "Processors",
+          "p": [
+            "These companies process data for us:"
+          ],
+          "list": [
+            "Stripe: payment, tax calculation, invoices and fraud prevention",
+            "Supabase (EU region, Frankfurt): order and account database",
+            "Resend: sending order emails",
+            "Cloudflare: hosting, security and bot protection (Turnstile)"
+          ]
+        },
+        {
+          "h": "Cookies",
+          "p": [
+            "Necessary storage keeps your cart, your cookie choice and your session, and Stripe sets fraud-prevention cookies on its payment page. Analytics and marketing cookies are used only if you accept them in the cookie settings."
+          ]
+        },
+        {
+          "h": "Your rights",
+          "p": [
+            "You can ask for a copy of your data or for its deletion by writing to info@novaporto.eu. Invoices and order records are kept for the period the law requires."
+          ]
+        }
       ]
     }
   },
@@ -410,7 +744,11 @@
       "increase_named": "Increase quantity for {name}",
       "each": "each",
       "added": "Added to cart",
-      "updating": "Updating…"
+      "updating": "Updating…",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "vat": "VAT",
+      "total": "Total"
     },
     "stock": {
       "in_stock": "In stock",
@@ -489,7 +827,86 @@
       "none": "No orders match.",
       "error": "Orders could not be loaded.",
       "open_payment": "Open payment in Stripe (opens in a new tab)",
-      "guest": "Guest"
+      "guest": "Guest",
+      "saved": "Saved.",
+      "transition": "That status change is not allowed from this status.",
+      "resent": "Email sent again.",
+      "resend_failed": "The email could not be sent.",
+      "mfa": "Enter the code from your authenticator app to continue.",
+      "mfa_failed": "That code did not work.",
+      "save": "Save",
+      "low": "Low",
+      "col_stock": "In stock",
+      "resend": "Resend",
+      "no_setup": "No details sent yet.",
+      "ship_to": "Deliver to",
+      "bill_to": "Billing address",
+      "customer": "Customer",
+      "payment": "Payment"
+    },
+    "account": {
+      "saved": "Saved.",
+      "error": "That did not work. Please try again.",
+      "sent": "Check your email. If an account exists for this address, we sent you a link.",
+      "signup_sent": "Check your email to confirm your address. The link works for 24 hours.",
+      "password_saved": "Your password was changed.",
+      "email_change_sent": "Check your new address for a confirmation link.",
+      "weak_password": "Use at least 10 characters.",
+      "delete_confirm": "Type DELETE in capitals to confirm.",
+      "active_plan": "Cancel your active plans first, under My plans.",
+      "verify_first": "Confirm your email address first.",
+      "link_expired": "That link has expired or was already used. Ask for a new one.",
+      "link_failed": "Sign-in did not complete. Please try again.",
+      "remove": "Remove",
+      "edit": "Edit",
+      "default": "Default",
+      "no_addresses": "No saved addresses.",
+      "no_orders": "You have no orders yet.",
+      "next_payment": "Next payment: {date}",
+      "ends": "Ends on {date}",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "reorder_done": "The items were added to your cart.",
+      "welcome": "Your email is confirmed. Welcome to NOVA.",
+      "linked": "Earlier orders placed with this email were added to your account.",
+      "invoice": "Invoice",
+      "setup_cta": "Send your website details",
+      "review_cta": "Review your website",
+      "reorder": "Reorder",
+      "manage_plan": "Manage plan",
+      "no_plans": "You have no plans.",
+      "sign_in": "Sign in"
+    },
+    "track": {
+      "not_found": "We found no order with that number and email address.",
+      "placed": "Placed on",
+      "carrier": "Carrier",
+      "tracking": "Tracking number"
+    },
+    "setup": {
+      "saved": "Thank you. We received your details.",
+      "uploading": "Uploading {name}…",
+      "upload_failed": "{name} could not be uploaded. Check the type and size.",
+      "approved": "Thank you. Your website is approved.",
+      "changes_sent": "Thank you. We received your changes and will email you when the new version is ready.",
+      "link_invalid": "This link has expired. Sign in to your account to open the form."
+    },
+    "newsletter": {
+      "sent": "Check your email to confirm your sign-up."
+    },
+    "plan": {
+      "sign_in": "Sign in to start a plan.",
+      "verify": "Confirm your email address to start a plan.",
+      "error": "The plan could not start. Please try again.",
+      "soon": "Plans open together with the shop.",
+      "country": "Choose your billing country."
+    },
+    "lang_suggest": {
+      "it": {
+        "text": "Questa pagina è disponibile anche in italiano.",
+        "open": "Apri in italiano",
+        "dismiss": "Chiudi"
+      }
     }
   },
   "email": {
@@ -541,6 +958,304 @@
       "subject_quote": "Quote request from {name}",
       "heading_contact": "New message from the website",
       "heading_quote": "New quote request"
+    },
+    "unsubscribe_text": "You get this email because you agreed to receive news from NOVA. To stop:",
+    "unsubscribe_link": "unsubscribe",
+    "confirm_email": {
+      "subject": "Confirm your email for NOVA",
+      "heading": "Confirm your email",
+      "body": [
+        "Click the button to confirm this address and open your NOVA account.",
+        "The link works for 24 hours. If you did not sign up, ignore this email."
+      ],
+      "button": "Confirm my email"
+    },
+    "magic_link": {
+      "subject": "Your NOVA sign-in link",
+      "heading": "Sign in to NOVA",
+      "body": [
+        "Click the button to sign in. The link works once, for one hour.",
+        "If you did not ask for it, ignore this email."
+      ],
+      "button": "Sign in"
+    },
+    "reset_password": {
+      "subject": "Reset your NOVA password",
+      "heading": "Reset your password",
+      "body": [
+        "Click the button to choose a new password. The link works once, for one hour.",
+        "If you did not ask for this, ignore this email. Your password stays the same."
+      ],
+      "button": "Choose a new password"
+    },
+    "password_changed": {
+      "subject": "Your NOVA password was changed",
+      "heading": "Your password was changed",
+      "body": [
+        "The password of your NOVA account was just changed.",
+        "If this was not you, reset your password and reply to this email straight away."
+      ],
+      "button": ""
+    },
+    "email_changed": {
+      "subject": "Your NOVA email address is being changed",
+      "heading": "Email address change",
+      "body": [
+        "Someone asked to change the email address of your NOVA account. The change applies once the new address is confirmed.",
+        "If this was not you, reply to this email straight away."
+      ],
+      "button": ""
+    },
+    "welcome": {
+      "subject": "Welcome to NOVA",
+      "heading": "Welcome to NOVA",
+      "body": [
+        "Your email is confirmed and your account is ready.",
+        "In your account you can see your orders, download invoices, save addresses and choose which emails you get."
+      ],
+      "button": "Open my account"
+    },
+    "payment_pending": {
+      "subject": "Payment pending for order {number}",
+      "heading": "Your payment is being processed",
+      "body": [
+        "We received your order {number}. Your bank is still confirming the payment, which can take a few working days.",
+        "We keep your items for you and email you when the payment is confirmed. You do not need to pay again."
+      ],
+      "button": ""
+    },
+    "payment_failed": {
+      "subject": "Payment failed for order {number}",
+      "heading": "The payment did not go through",
+      "body": [
+        "The payment for order {number} failed, so the order was cancelled and no money was taken.",
+        "You can try again with another payment method."
+      ],
+      "button": "Go to my cart"
+    },
+    "setup_request": {
+      "subject": "Send us your website details for order {number}",
+      "heading": "Send us your website details",
+      "body": [
+        "Thank you for order {number}. To set up your website we need a few details: your business name, texts, photos, logo and the web address you want.",
+        "Fill in the form at the link below. You can come back to it until we start work."
+      ],
+      "button": "Fill in the form"
+    },
+    "setup_reminder": {
+      "subject": "Reminder: we need your website details ({number})",
+      "heading": "We are waiting for your details",
+      "body": [
+        "We have not received the details for your website yet (order {number}).",
+        "As soon as you send them, we start work."
+      ],
+      "button": "Fill in the form"
+    },
+    "ready_for_review": {
+      "subject": "Your website is ready for review ({number})",
+      "heading": "Your website is ready for review",
+      "body": [
+        "Your website for order {number} is ready. Open the link to see the preview, then approve it or tell us what to change.",
+        "The site goes live once you approve it."
+      ],
+      "button": "Review my website"
+    },
+    "back_in_stock": {
+      "subject": "{name} is back in stock",
+      "heading": "Back in stock",
+      "body": [
+        "{name} is back in stock. You asked us to tell you.",
+        "We send this email only once."
+      ],
+      "button": "View the product"
+    },
+    "shipped": {
+      "subject": "Your order {number} has shipped",
+      "heading": "Your order is on its way",
+      "body": [
+        "Order {number} has left our warehouse.",
+        "Carrier: {carrier}. Tracking number: {tracking}."
+      ],
+      "button": "Track my parcel"
+    },
+    "delivered_review": {
+      "subject": "How was your order {number}?",
+      "heading": "How did it go?",
+      "body": [
+        "Your order {number} was delivered. We hope everything is as you expected.",
+        "If something is not right, or you have a minute to tell us how it went, reply to this email."
+      ],
+      "button": "Write to us"
+    },
+    "refund_issued": {
+      "subject": "Refund for order {number}",
+      "heading": "Your refund is on its way",
+      "body": [
+        "We refunded {amount} for order {number}.",
+        "It goes back to the payment method you used. Banks usually take 5 to 10 working days to show it."
+      ],
+      "button": ""
+    },
+    "order_cancelled": {
+      "subject": "Order {number} was cancelled",
+      "heading": "Your order was cancelled",
+      "body": [
+        "We cancelled order {number}. If you paid, the money goes back to your payment method and we email you when the refund is made.",
+        "If you did not expect this, reply to this email."
+      ],
+      "button": ""
+    },
+    "invoice": {
+      "subject": "Invoice for order {number}",
+      "heading": "Your invoice",
+      "body": [
+        "Here is the invoice for order {number}. Keep it for your records."
+      ],
+      "button": "View the invoice"
+    },
+    "plan_renewed": {
+      "subject": "Receipt for your NOVA plan: {name}",
+      "heading": "Plan payment received",
+      "body": [
+        "We received {amount} for your plan {name}.",
+        "Next payment date: {date}. You can update your card or cancel at any time from your account. Cancelling takes effect at the end of the paid period."
+      ],
+      "button": "Open my account"
+    },
+    "plan_payment_failed": {
+      "subject": "Payment failed for your NOVA plan",
+      "heading": "We could not take your plan payment",
+      "body": [
+        "The payment for your plan {name} failed.",
+        "Please update your card. We try again automatically over the next few days."
+      ],
+      "button": "Update my card"
+    },
+    "plan_cancelled": {
+      "subject": "Your NOVA plan {name} is cancelled",
+      "heading": "Your plan is cancelled",
+      "body": [
+        "Your plan {name} is cancelled. It stays active until the end of the period you paid for ({date}).",
+        "You can start a new plan at any time."
+      ],
+      "button": "Open my account"
+    },
+    "newsletter_confirm": {
+      "subject": "Confirm your NOVA newsletter sign-up",
+      "heading": "Confirm your sign-up",
+      "body": [
+        "Click the button to start receiving news and offers from NOVA, about once a month.",
+        "If you did not ask for this, ignore this email and you will not hear from us."
+      ],
+      "button": "Yes, sign me up"
+    },
+    "cart_reminder": {
+      "subject": "You left something in your NOVA cart",
+      "heading": "Still interested?",
+      "body": [
+        "You left items in your cart. They are still there if you want to finish your order.",
+        "Prices and stock are checked again when you open the cart."
+      ],
+      "button": "Return to my cart"
     }
+  },
+  "account": {
+    "meta": "My account",
+    "eyebrow": "Account",
+    "title": "My account",
+    "menu": "Account menu",
+    "verify_notice": "Confirm your email address to see your orders. We sent you a link when you signed up.",
+    "nav_overview": "Overview",
+    "nav_orders": "Orders",
+    "nav_addresses": "Addresses",
+    "nav_company": "Company details",
+    "nav_settings": "Settings",
+    "plans": "My plans",
+    "no_plans": "You have no plans.",
+    "manage_plan": "Manage plan",
+    "recent_orders": "Recent orders",
+    "orders_title": "My orders",
+    "order_title": "Order",
+    "invoice": "Invoice",
+    "reorder": "Reorder",
+    "tracking": "Tracking",
+    "setup_cta": "Send your website details",
+    "review_cta": "Review your website",
+    "addresses_title": "Addresses",
+    "add_address": "Add an address",
+    "company_title": "Company details",
+    "company_lead": "Used on your invoices. You can also enter a VAT number on the payment page.",
+    "company_name": "Company name",
+    "vat_number": "VAT number",
+    "invoice_email": "Invoice email (optional)",
+    "save": "Save",
+    "settings_title": "Settings",
+    "email_prefs": "Email preferences",
+    "pref_news": "News and offers, about once a month (we email you to confirm)",
+    "pref_cart": "Reminders about items left in my cart",
+    "pref_note": "Order emails are always sent. These choices are only about marketing emails.",
+    "change_email": "Change email address",
+    "new_email": "New email address",
+    "send_link": "Send confirmation link",
+    "change_password": "Change password",
+    "data_title": "Your data",
+    "data_text": "A file with everything we hold about your account.",
+    "download_data": "Download my data",
+    "delete_title": "Delete my account",
+    "delete_text": "This deletes your account, addresses and saved cart. Invoices and order records are kept for as long as the law requires, without the link to your account.",
+    "delete_confirm_label": "Type DELETE to confirm",
+    "delete": "Delete my account",
+    "label": "Name for this address (optional)",
+    "full_name": "Full name",
+    "line1": "Address",
+    "line2": "Address line 2 (optional)",
+    "postal_code": "Postal code",
+    "city": "City",
+    "state": "Province or state (optional)",
+    "country": "Country",
+    "phone": "Phone (optional)",
+    "default": "Use as my default address",
+    "cancel": "Cancel"
+  },
+  "track": {
+    "meta": "Track my order",
+    "title": "Track my order",
+    "lead": "Enter your order number and the email address you used. No account needed.",
+    "number": "Order number",
+    "submit": "Show status",
+    "placed": "Placed on",
+    "carrier": "Carrier",
+    "tracking": "Tracking number"
+  },
+  "setup": {
+    "meta": "Website details",
+    "eyebrow": "Your website",
+    "title": "Send us your website details",
+    "lead": "Fill in what you have. You can come back and add more until we start work.",
+    "files": "Logo and photos",
+    "files_hint": "PNG, JPG, SVG or PDF, up to 10 MB each, up to 20 files.",
+    "submit": "Send details",
+    "review_title": "Your website is ready for review",
+    "review_lead": "Open the preview. If it is right, approve it and it goes live. If not, tell us what to change.",
+    "open_preview": "Open the preview",
+    "approve": "Approve my website",
+    "changes": "What should we change?",
+    "request_changes": "Request changes",
+    "closed": "This order is not waiting for details.",
+    "loading": "Loading…",
+    "field_business_name": "Business name",
+    "field_texts": "Your texts",
+    "field_texts_hint": "What you offer, opening hours, contact details.",
+    "field_domain": "Web address",
+    "field_domain_hint": "The address you want, or the one you already own."
+  },
+  "newsletter": {
+    "meta": "Newsletter",
+    "confirmed_title": "You are signed up",
+    "confirmed_text": "Thank you. You will get NOVA news about once a month. Every email has a link to unsubscribe.",
+    "unsubscribed_title": "You are unsubscribed",
+    "unsubscribed_text": "You will not get NOVA news any more. Order emails are not affected.",
+    "invalid_title": "This link does not work",
+    "invalid_text": "The link may be old. Sign up again from the bottom of any page."
   }
 }

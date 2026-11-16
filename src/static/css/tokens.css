@@ -23,6 +23,9 @@
   --scrim: #10141880;
   --tint-hover: #1014181a;
   --tint-hover-inverse: #f4f5f61a;
+  /* Google's sign-in button colours (provider brand rules, used only on that button) */
+  --provider-border: #747775;
+  --provider-text: #1f1f1f;
 
   /* Type (section 3) */
   --font-display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
@@ -79,6 +82,8 @@
   --card-min: 240px;
   --carousel-card: 262px;
   --thumb: 72px;
+  --account-nav: 220px;
+  --provider-mark: 18px;
 
   /* Shape, rules, controls */
   --radius: 4px;

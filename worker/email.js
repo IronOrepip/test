@@ -13,7 +13,8 @@ const MONO = "'Courier New', Courier, monospace";
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fill = (s, vars = {}) => String(s).replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m));
-const strings = (lang) => (locales[lang] || locales.en).email;
+// Missing strings in a language fall back to English, one key at a time.
+const strings = (lang) => { const l = locales[lang]?.email; if (!l || lang === 'en') return locales.en.email; return new Proxy(l, { get: (o, k) => (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k]) ? { ...locales.en.email[k], ...o[k] } : o[k] ?? locales.en.email[k]) }); };
 const money = (cents, currency, lang) => new Intl.NumberFormat(site.languages.find((l) => l.code === lang)?.locale || 'en-GB', { style: 'currency', currency: currency || 'EUR' }).format((cents || 0) / 100);
 const label = (text) => `<p style="margin:0 0 4px;font:bold 12px/1.4 ${MONO};letter-spacing:1px;text-transform:uppercase;color:${STEEL}">${esc(text)}</p>`;
 const para = (text) => `<p style="margin:0 0 16px;font:16px/24px ${SANS};color:${INK}">${esc(text)}</p>`;
@@ -117,7 +118,7 @@ export const templates = {
 // ---------- Simple emails: subject, heading, a few lines and one button, all from the locale file ----------
 // email.<name> = { subject, heading, body: [lines], button }. Lines may use {placeholders}.
 // Marketing emails pass unsubscribeUrl and then always carry a one-click unsubscribe link.
-export const SIMPLE = ['confirm_email', 'magic_link', 'reset_password', 'account_changed', 'welcome', 'payment_pending', 'payment_failed',
+export const SIMPLE = ['confirm_email', 'magic_link', 'reset_password', 'password_changed', 'email_changed', 'welcome', 'payment_pending', 'payment_failed',
   'setup_request', 'setup_reminder', 'ready_for_review', 'back_in_stock', 'shipped', 'delivered_review', 'refund_issued', 'order_cancelled',
   'invoice', 'plan_renewed', 'plan_payment_failed', 'plan_cancelled', 'newsletter_confirm', 'cart_reminder'];
 for (const name of SIMPLE) {

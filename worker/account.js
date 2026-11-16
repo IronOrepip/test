@@ -210,7 +210,7 @@ export async function changePassword(request, env, ctx) {
   if (typeof body.password !== 'string' || body.password.length < 10 || body.password.length > 200) throw new HttpError(400, 'weak_password');
   const res = await fetch(`${env.SUPABASE_URL}/auth/v1/user`, { method: 'PUT', headers: authHeaders(env, getCookie(request, 'nova_at')), body: JSON.stringify({ password: body.password }) });
   if (!res.ok) throw new HttpError(400, 'password_not_changed');
-  ctx.waitUntil(sendEmail(env, { template: 'account_changed', to: session.user.email, box: 'hello', lang: pickLang(body.lang), data: { vars: { what: 'password' }, siteUrl: siteUrl(env, request) } }));
+  ctx.waitUntil(sendEmail(env, { template: 'password_changed', to: session.user.email, box: 'hello', lang: pickLang(body.lang), data: { siteUrl: siteUrl(env, request) } }));
   return withCookies(json({ ok: true }), session.cookies);
 }
 
@@ -223,7 +223,7 @@ export async function changeEmail(request, env, ctx) {
   // Supabase sends the confirmation link to the new address; the change applies once it is clicked.
   await fetch(`${env.SUPABASE_URL}/auth/v1/user`, { method: 'PUT', headers: authHeaders(env, getCookie(request, 'nova_at')), body: JSON.stringify({ email: body.email.trim() }) });
   // The old address is always told, so a change the owner did not make is noticed.
-  ctx.waitUntil(sendEmail(env, { template: 'account_changed', to: session.user.email, box: 'hello', lang: pickLang(body.lang), data: { vars: { what: 'email address' }, siteUrl: siteUrl(env, request) } }));
+  ctx.waitUntil(sendEmail(env, { template: 'email_changed', to: session.user.email, box: 'hello', lang: pickLang(body.lang), data: { siteUrl: siteUrl(env, request) } }));
   return withCookies(json({ ok: true }), session.cookies);
 }
 
@@ -257,7 +257,7 @@ export async function requestNewsletter(env, request, email, lang, source) {
   const n = await rpc(env, 'api_newsletter', { action: 'request', email, lang, source });
   if (n.already_confirmed) return;
   const base = siteUrl(env, request);
-  await sendEmail(env, { template: 'newsletter_confirm', to: n.email, box: 'hello', lang, data: { url: `${base}/api/newsletter/confirm?token=${n.token}&lang=${lang}`, unsubscribeUrl: `${base}/api/newsletter/unsubscribe?token=${n.token}&lang=${lang}`, siteUrl: base } });
+  await sendEmail(env, { template: 'newsletter_confirm', to: n.email, box: 'hello', lang, data: { url: `${base}/api/newsletter/confirm?token=${n.token}&lang=${lang}`, siteUrl: base } });
 }
 
 export async function newsletterSignUp(request, env, ctx) {

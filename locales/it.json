@@ -1,0 +1,371 @@
+{
+  "_review": "TODO: review by a native speaker. First draft, machine-free but not checked.",
+  "meta": {
+    "description": "NOVA è un partner B2B per le aziende in Europa: ricerca e fornitura di prodotti, realizzazione di siti web e gestione di siti e IT. Acquista prodotti NFC o richiedi un preventivo."
+  },
+  "nav": {
+    "skip": "Vai al contenuto", "main": "Navigazione principale", "breadcrumbs": "Percorso", "logo_label": "NOVA, pagina iniziale",
+    "home": "Home", "shop": "Negozio", "about": "Chi siamo", "contact": "Contatti", "cart": "Carrello", "sign_in": "Accedi", "sign_out": "Esci",
+    "admin": "Ordini (admin)", "language": "Lingua", "open_menu": "Apri il menu", "close_menu": "Chiudi il menu",
+    "account": "Il mio account", "orders": "I miei ordini", "track": "Traccia il mio ordine", "sign_up": "Crea un account", "language_soon": "in arrivo"
+  },
+  "common": { "close": "Chiudi", "new_tab": "(si apre in una nuova scheda)" },
+  "cta": { "quote": "Richiedi un preventivo", "title": "Dicci di cosa ha bisogno la tua attività.", "text": "Ti rispondiamo con un preventivo." },
+  "form": { "name": "Il tuo nome", "business": "Attività (facoltativo)", "email": "Email di lavoro", "email_placeholder": "nome@latuaattivita.it" },
+  "quote": { "title": "Richiedi un preventivo", "sub": "Indicaci il prodotto, la quantità e quando ti serve.", "message": "Di cosa hai bisogno?", "send": "Invia la richiesta" },
+  "cookie": {
+    "title": "Impostazioni dei cookie",
+    "text": "Usiamo memorizzazione essenziale per far funzionare il sito e il negozio. Con il tuo consenso usiamo anche cookie di analisi e di marketing. Puoi cambiare la tua scelta in qualsiasi momento.",
+    "necessary": "Necessari", "necessary_text": "Servono al sito, al carrello e al pagamento sicuro. Sempre attivi.",
+    "analytics": "Analisi", "analytics_text": "Ci aiutano a capire come i visitatori usano il sito.",
+    "marketing": "Marketing", "marketing_text": "Servono a mostrare contenuti pertinenti e a misurare le campagne.",
+    "reject": "Rifiuta tutto", "customise": "Personalizza", "save": "Salva le scelte", "accept": "Accetta tutto"
+  },
+  "footer": {
+    "tagline": "Un solo partner per i prodotti e la tecnologia su cui lavora la tua attività.",
+    "quick_links": "Link rapidi", "shop": "Negozio", "all_products": "Tutti i prodotti", "help": "Aiuto", "shipping": "Spedizioni", "returns": "Resi",
+    "faq": "Domande e risposte", "company_details": "Dati aziendali", "rights": "Tutti i diritti riservati.", "terms": "Condizioni di vendita",
+    "withdrawal": "Modulo di recesso", "privacy": "Privacy", "linkedin": "NOVA su LinkedIn (si apre in una nuova scheda)", "x": "NOVA su X (si apre in una nuova scheda)",
+    "track": "Traccia il mio ordine", "account": "Il mio account", "news_title": "Novità NOVA",
+    "news_text": "Novità e offerte, circa una volta al mese. Puoi annullare l'iscrizione in qualsiasi momento.", "news_email": "La tua email", "news_submit": "Iscriviti"
+  },
+  "categories": {
+    "nfc-cards": { "name": "Card NFC", "lead": "Card NFC vergini, pronte da programmare." },
+    "nfc-stands": { "name": "Espositori NFC", "lead": "Espositori NFC per tavoli, banconi e reception." },
+    "nfc-stickers": { "name": "Adesivi NFC", "lead": "Adesivi NFC per menu, confezioni e locandine." },
+    "souvenirs": { "name": "Souvenir", "lead": "Tag NFC e piccoli oggetti da vendere o regalare agli ospiti." },
+    "digital": { "name": "Siti web pronti", "lead": "Siti web che configuriamo per te con i tuoi contenuti." }
+  },
+  "options": { "chip": "Chip", "colour": "Colore", "size": "Misura" },
+  "setup_fields": {
+    "business_name": "Il nome della tua attività", "logo": "Il tuo logo (PNG, JPG, SVG o PDF)",
+    "texts": "I tuoi testi: cosa offri, orari, contatti", "photos": "Le tue foto", "domain": "L'indirizzo web che vuoi, o quello che hai già"
+  },
+  "home": {
+    "meta_title": "NOVA | Prodotti NFC, siti web e forniture per le aziende in Europa",
+    "eyebrow": "Per le aziende in tutta Europa",
+    "title": "I prodotti e la tecnologia su cui lavora la tua attività.",
+    "lead": "Troviamo i prodotti che vendi e usi, realizziamo il tuo sito web e teniamo in funzione la tua IT, con un solo referente per tutto.",
+    "shop_cta": "Acquista prodotti NFC", "about_cta": "Chi siamo", "quick_label": "Cosa facciamo",
+    "tags": ["Ricerca prodotti", "Fornitura", "Realizzazione siti web", "Gestione IT", "Partnership B2B"]
+  },
+  "discover": {
+    "eyebrow": "Negozio", "title": "Scopri NOVA", "lead": "Prodotti NFC disponibili a magazzino e siti web pronti che configuriamo per te.",
+    "carousel_label": "Prodotti in evidenza", "all_title": "Vedi tutta la gamma", "all": "Vedi tutti i prodotti", "prev": "Prodotti precedenti", "next": "Prodotti successivi"
+  },
+  "services": {
+    "eyebrow": "Cosa facciamo", "title": "I nostri servizi", "lead": "Quattro modi in cui le aziende lavorano con noi.",
+    "items": [
+      { "title": "Ricerca e fornitura di prodotti", "text": "Dicci cosa ti serve, in che quantità e con quale budget. Troviamo i produttori, confrontiamo i preventivi, verifichiamo i campioni e gestiamo la consegna alla tua attività.", "chips": ["Merce per la rivendita", "Forniture per l'ospitalità", "Dispositivi smart", "Prodotti personalizzati"] },
+      { "title": "Realizzazione siti web", "text": "Siti web su misura per il tuo marchio, oppure un modello pronto configurato con i tuoi contenuti quando devi partire in fretta." },
+      { "title": "Gestione siti web e IT", "text": "Ci occupiamo noi della parte tecnica, dalla configurazione della posta aziendale al funzionamento del tuo sito." },
+      { "title": "Partnership B2B", "text": "Hai già dei fornitori? Gestiamo noi trattative, ordini e spedizioni con loro." }
+    ]
+  },
+  "segments": {
+    "eyebrow": "Con chi lavoriamo", "title": "Pensato per chi lavora con le persone", "lead": "Tre tipi di attività in Europa lavorano con noi.",
+    "items": [
+      { "title": "Commercio e vendita al dettaglio", "text": "Merce e prodotti personalizzati da vendere, e un sito web che porta clienti in negozio." },
+      { "title": "Ospitalità e ristorazione", "text": "Forniture e tecnologia smart per chi accoglie le persone, e un sito web che le mostra al meglio." },
+      { "title": "Aziende e professionisti", "text": "Un sito professionale, posta aziendale e IT che funzionano, così ti concentri sui tuoi clienti." }
+    ]
+  },
+  "promises": {
+    "eyebrow": "I nostri impegni", "title": "Nuovi, e facili da verificare",
+    "lead": "Siamo nuovi, quindi non possiamo ancora mostrarti anni di recensioni. Ecco cosa facciamo su ogni ordine, così puoi giudicarci da questo.",
+    "more": "Come lavoriamo",
+    "items": [
+      { "title": "Verifichiamo prima che tu paghi l'ordine", "text": "Ordiniamo prima dei campioni e li controlliamo noi. I dispositivi smart vengono provati all'arrivo, prima di arrivare a te." },
+      { "title": "I tuoi soldi sono protetti", "text": "Paghiamo i fornitori con servizi di pagamento protetti, che rimborsano l'ordine se la merce non arriva o non corrisponde all'accordo." },
+      { "title": "Un solo referente, dall'inizio alla fine", "text": "La persona che prepara il tuo preventivo è la stessa che segue l'ordine e ti risponde al telefono." },
+      { "title": "Il tuo sito, seguito nel tempo", "text": "Chi realizza il tuo sito lo tiene anche in funzione: una modifica, un nuovo indirizzo email o un aggiornamento passano dalla stessa persona." }
+    ]
+  },
+  "steps": {
+    "eyebrow": "Come funziona un ordine di fornitura", "title": "Dalla tua richiesta alla tua porta",
+    "foot": "Inizia con un prodotto. Ti diciamo quanto costa portarlo qui.",
+    "items": [
+      { "title": "Richiedi un preventivo.", "text": "Indicaci il prodotto, la quantità e quando ti serve." },
+      { "title": "Approva il campione.", "text": "Troviamo il prodotto e ti inviamo le foto del campione da approvare." },
+      { "title": "Pensiamo noi alla logistica.", "text": "Effettuiamo l'ordine, mettiamo al sicuro il pagamento e organizziamo spedizione e dogana." },
+      { "title": "Consegnato.", "text": "L'ordine arriva alla tua attività." }
+    ]
+  },
+  "about": {
+    "meta_title": "Chi siamo | Forniture, siti web e IT per le aziende europee",
+    "meta_description": "NOVA è un partner B2B per le aziende in Europa. Troviamo prodotti, realizziamo siti web e gestiamo l'IT, con un solo referente dal primo preventivo alla consegna.",
+    "eyebrow": "Chi siamo", "title": "Un solo partner per i prodotti e la tecnologia su cui lavora la tua attività.",
+    "lead": "Ricerca prodotti, fornitura, realizzazione siti web, gestione IT e partnership B2B.",
+    "welcome_title": "Chi siamo",
+    "welcome": [
+      "NOVA è un partner B2B per le aziende in Europa. Troviamo i prodotti che vendi e usi, e realizziamo e curiamo i siti web e la tecnologia su cui lavori. Tu ci dici cosa ti serve. Noi troviamo il fornitore, verifichiamo i campioni e gestiamo la consegna, oppure realizziamo il tuo sito e lo teniamo in funzione.",
+      "Siamo un'azienda nuova, nata a ottobre 2026. Hai a che fare con una sola persona dal primo preventivo alla consegna."
+    ],
+    "facts_label": "In breve",
+    "facts": [["Nata", "Ottobre 2026"], ["Per", "Aziende in tutta Europa"], ["Referente", "Una persona per cliente"]],
+    "faq_eyebrow": "Domande frequenti", "faq_title": "Le domande che ci fanno le aziende",
+    "faq_text": "La tua domanda non c'è? Scrivila nella richiesta di preventivo e ti risponderemo lì.",
+    "faq": [
+      { "q": "Posso vedere un prodotto prima di ordinarne grandi quantità?", "a": "Sì. Ti inviamo prima le foto del campione, così puoi approvarlo prima dell'ordine completo." },
+      { "q": "Posso comprare prodotti NFC senza preventivo?", "a": "Sì. I prodotti NFC disponibili a magazzino si ordinano nel negozio, fino a 200 pezzi per prodotto. Per quantità maggiori, richiedi un preventivo." }
+    ]
+  },
+  "contact": {
+    "meta_title": "Contatta NOVA", "eyebrow": "Contatti", "title": "Scrivici",
+    "lead": "Fai una domanda, richiedi un preventivo o scrivici di un ordine. Rispondiamo via email.",
+    "message": "Il tuo messaggio", "send": "Invia il messaggio", "privacy_note": "Usiamo i tuoi dati solo per risponderti. Vedi la pagina sulla privacy.",
+    "details": "Recapiti", "email_label": "Informazioni", "orders_label": "Ordini", "linkedin": "NOVA su LinkedIn",
+    "quote_hint": "Per un preventivo, indicaci il prodotto, la quantità e quando ti serve."
+  },
+  "shop": {
+    "title": "Negozio", "lead": "Prodotti NFC disponibili a magazzino e siti web pronti. Nessun ordine minimo.",
+    "categories": "Categorie", "filters": "Filtra e ordina i prodotti", "filter_category": "Categoria", "filter_type": "Tipo", "all": "Tutti",
+    "type_standard": "Prodotti spediti", "type_website": "Siti web", "sort": "Ordina per", "sort_featured": "In evidenza", "sort_name": "Nome",
+    "sort_price_asc": "Prezzo crescente", "sort_price_desc": "Prezzo decrescente", "empty_title": "Nessun prodotto corrisponde",
+    "empty_text": "Cambia i filtri o guarda tutti i prodotti.", "help_line": "Serve aiuto?", "quote_large": "Preventivo per più di 200 pezzi"
+  },
+  "product": {
+    "from": "Da", "sample_photo": "Foto di esempio", "photo_to_follow": "Foto in arrivo", "add_named": "Aggiungi {name} al carrello",
+    "standard": "Standard", "variant": "Opzione", "quantity": "Quantità", "decrease": "Diminuisci la quantità", "increase": "Aumenta la quantità",
+    "qty_hint": "Minimo {min}, a multipli di {step}, fino a {max} online.", "price_breaks": "Prezzo per quantità", "unit_price": "Prezzo unitario",
+    "price_once": "Prezzo una tantum", "above_max": "Più di {max} pezzi?", "line_total": "Totale riga", "add_to_cart": "Aggiungi al carrello",
+    "view_demo": "Guarda la demo", "demo_soon": "Qui verrà aggiunto un link alla demo.", "back_in_stock": "Avvisami via email quando torna disponibile",
+    "notify_me": "Avvisami", "description": "Descrizione", "specs": "Dettagli", "sku": "Codice", "availability": "Disponibilità",
+    "stock_checking": "Verifica disponibilità", "dispatch": "Spedizione", "setup_time": "Tempo di configurazione", "days": "{n} giorni lavorativi",
+    "delivery": "Consegna", "delivery_digital": "Online. Nessuna spedizione.", "weight": "Peso", "delivery_countries": "Consegniamo in",
+    "you_supply": "Cosa ci invii dopo il pagamento",
+    "website_process": "Dopo il pagamento ti inviamo via email un modulo per questi dati. Configuriamo il sito, tu lo controlli, e va online quando lo approvi.",
+    "website_withdrawal": "Poiché iniziamo il lavoro su tua richiesta, perdi il diritto di recesso una volta consegnato il sito.",
+    "returns_line": "Resi entro 14 giorni dalla consegna, prodotto non usato e nella confezione originale.", "related": "Prodotti correlati", "view_image": "Mostra l'immagine {n}",
+    "plan_title": "Preferisci un abbonamento?",
+    "plan_text": "Paga invece ogni mese o ogni anno. Un abbonamento richiede un account, così puoi gestirlo o disdirlo in qualsiasi momento. La disdetta vale alla fine del periodo già pagato.",
+    "plan_monthly": "{price} al mese", "plan_yearly": "{price} all'anno", "plan_billing": "Fatturazione", "plan_country": "Paese di fatturazione", "plan_start": "Attiva l'abbonamento"
+  },
+  "cart": {
+    "title": "Carrello", "drawer_title": "Il tuo carrello", "loading": "Caricamento del carrello…",
+    "error": "Non è stato possibile caricare il carrello. Controlla la connessione e ricarica la pagina.",
+    "empty_title": "Il tuo carrello è vuoto", "empty_text": "Aggiungi un prodotto per iniziare un ordine.", "continue": "Continua gli acquisti",
+    "view_cart": "Vai al carrello", "check_out": "Procedi all'acquisto", "summary": "Riepilogo dell'ordine", "subtotal": "Subtotale", "shipping": "Spedizione",
+    "total_ex_vat": "Totale IVA esclusa", "vat_note": "Prezzi IVA esclusa. L'IVA viene calcolata al pagamento in base al tuo paese.",
+    "country": "Paese di consegna", "choose_country": "Scegli un paese", "other_country": "Un altro paese",
+    "country_hint": "Serve per stimare la spedizione. L'indirizzo completo lo inserisci al pagamento.", "no_ship": "Non spediamo ancora nel tuo paese.",
+    "waiver": "Chiedo a NOVA di iniziare subito il lavoro e so che perdo il diritto di recesso una volta consegnato il sito.",
+    "news_optin": "Inviami novità e offerte via email. Facoltativo.",
+    "soon": "Il negozio apre a breve. Il pagamento online non è ancora attivo. Per ordinare ora, richiedi un preventivo.",
+    "legal_before": "Prima di pagare, leggi le nostre", "pay_on_stripe": "Il pagamento avviene sulla pagina sicura di Stripe, dove accetti le condizioni e vedi l'IVA finale.",
+    "payments_soon": "In arrivo per chi acquista dalla Russia:"
+  },
+  "success": {
+    "meta_title": "Stato dell'ordine", "eyebrow": "Pagamento", "confirming_title": "Stiamo confermando il pagamento",
+    "confirming_text": "Bastano pochi secondi. Tieni aperta questa pagina.", "summary": "Riepilogo dell'ordine", "order_number": "Numero d'ordine",
+    "status": "Stato", "email": "Conferma inviata a", "total": "Totale pagato",
+    "email_note": "Ti stiamo inviando un'email di conferma. Conserva il numero d'ordine per qualsiasi domanda.",
+    "website_note": "Per il tuo sito ti invieremo via email un modulo per i tuoi dati.",
+    "account_note": "Puoi creare un account con questo indirizzo email per vedere l'ordine e scaricare la fattura."
+  },
+  "cancelled": { "eyebrow": "Pagamento", "title": "Pagamento annullato", "text": "Non è stato addebitato nulla. I tuoi articoli sono ancora nel carrello.", "back": "Torna al carrello" },
+  "auth": {
+    "sign_in_title": "Accedi", "sign_in_lead": "Accedi per vedere ordini e fatture. Non serve un account per ordinare: puoi sempre acquistare come ospite.",
+    "password": "Password", "sign_in": "Accedi", "google": "Accedi con Google", "apple": "Accedi con Apple", "or": "oppure",
+    "forgot": "Password dimenticata?", "no_account": "Non hai un account?", "create": "Creane uno",
+    "link_title": "Accedi senza password", "link_text": "Ti inviamo via email un link che ti fa accedere una volta.", "link_send": "Inviami un link di accesso",
+    "sign_up_title": "Crea un account", "sign_up_lead": "Vedi i tuoi ordini, scarica le fatture e salva i tuoi indirizzi.", "password_hint": "Almeno 10 caratteri.",
+    "news_optin": "Inviami novità e offerte via email. Facoltativo.", "sign_up": "Crea l'account", "have_account": "Hai già un account?",
+    "reset_title": "Reimposta la password", "reset_lead": "Inserisci l'email del tuo account. Ti inviamo un link per scegliere una nuova password.", "reset_send": "Inviami il link",
+    "new_password_title": "Scegli una nuova password", "new_password": "Nuova password", "save_password": "Salva la password"
+  },
+  "admin": {
+    "mfa_title": "Accesso in due passaggi", "mfa_text": "Inserisci il codice di 6 cifre della tua app di autenticazione.", "mfa_code": "Codice", "mfa_verify": "Verifica",
+    "mfa_setup_text": "Aggiungi questa chiave a un'app di autenticazione (per esempio Google Authenticator), poi inserisci il codice che mostra.", "mfa_key": "Chiave"
+  },
+  "notfound": { "title": "Pagina non trovata", "text": "La pagina potrebbe essere stata spostata. Prova la home o il negozio." },
+  "account": {
+    "meta": "Il mio account", "eyebrow": "Account", "title": "Il mio account", "menu": "Menu dell'account",
+    "verify_notice": "Conferma il tuo indirizzo email per vedere i tuoi ordini. Ti abbiamo inviato un link al momento della registrazione.",
+    "nav_overview": "Panoramica", "nav_orders": "Ordini", "nav_addresses": "Indirizzi", "nav_company": "Dati aziendali", "nav_settings": "Impostazioni",
+    "plans": "I miei abbonamenti", "no_plans": "Non hai abbonamenti.", "manage_plan": "Gestisci l'abbonamento", "recent_orders": "Ordini recenti",
+    "orders_title": "I miei ordini", "order_title": "Ordine", "invoice": "Fattura", "reorder": "Ordina di nuovo", "tracking": "Tracciamento",
+    "setup_cta": "Invia i dati del tuo sito", "review_cta": "Controlla il tuo sito", "addresses_title": "Indirizzi", "add_address": "Aggiungi un indirizzo",
+    "company_title": "Dati aziendali", "company_lead": "Compaiono sulle tue fatture. Puoi inserire la partita IVA anche nella pagina di pagamento.",
+    "company_name": "Ragione sociale", "vat_number": "Partita IVA", "invoice_email": "Email per le fatture (facoltativo)", "save": "Salva",
+    "settings_title": "Impostazioni", "email_prefs": "Preferenze email", "pref_news": "Novità e offerte, circa una volta al mese (ti chiediamo conferma via email)",
+    "pref_cart": "Promemoria sugli articoli lasciati nel carrello", "pref_note": "Le email sugli ordini vengono sempre inviate. Queste scelte riguardano solo le email di marketing.",
+    "change_email": "Cambia indirizzo email", "new_email": "Nuovo indirizzo email", "send_link": "Invia il link di conferma", "change_password": "Cambia password",
+    "data_title": "I tuoi dati", "data_text": "Un file con tutto ciò che conserviamo sul tuo account.", "download_data": "Scarica i miei dati",
+    "delete_title": "Elimina il mio account",
+    "delete_text": "Elimina account, indirizzi e carrello salvato. Fatture e ordini restano conservati per il tempo richiesto dalla legge, senza il collegamento al tuo account.",
+    "delete_confirm_label": "Scrivi DELETE per confermare", "delete": "Elimina il mio account",
+    "label": "Nome dell'indirizzo (facoltativo)", "full_name": "Nome e cognome", "line1": "Indirizzo", "line2": "Seconda riga (facoltativa)", "postal_code": "CAP",
+    "city": "Città", "state": "Provincia (facoltativa)", "country": "Paese", "phone": "Telefono (facoltativo)", "default": "Usa come indirizzo predefinito", "cancel": "Annulla"
+  },
+  "track": { "meta": "Traccia il mio ordine", "title": "Traccia il mio ordine", "lead": "Inserisci il numero d'ordine e l'email che hai usato. Non serve un account.", "number": "Numero d'ordine", "submit": "Mostra lo stato", "placed": "Effettuato il", "carrier": "Corriere", "tracking": "Numero di tracciamento" },
+  "setup": {
+    "meta": "Dati del sito", "eyebrow": "Il tuo sito", "title": "Inviaci i dati del tuo sito", "lead": "Compila quello che hai. Puoi tornare e aggiungere altro finché non iniziamo il lavoro.",
+    "files": "Logo e foto", "files_hint": "PNG, JPG, SVG o PDF, fino a 10 MB ciascuno, fino a 20 file.", "submit": "Invia i dati",
+    "review_title": "Il tuo sito è pronto da controllare", "review_lead": "Apri l'anteprima. Se va bene, approvalo e va online. Se no, dicci cosa cambiare.",
+    "open_preview": "Apri l'anteprima", "approve": "Approva il mio sito", "changes": "Cosa dobbiamo cambiare?", "request_changes": "Chiedi modifiche",
+    "closed": "Questo ordine non è in attesa di dati.", "loading": "Caricamento…",
+    "field_business_name": "Nome dell'attività", "field_texts": "I tuoi testi", "field_texts_hint": "Cosa offri, orari, contatti.",
+    "field_domain": "Indirizzo web", "field_domain_hint": "L'indirizzo che vuoi, o quello che hai già."
+  },
+  "newsletter": {
+    "meta": "Newsletter", "confirmed_title": "Iscrizione confermata", "confirmed_text": "Grazie. Riceverai le novità NOVA circa una volta al mese. Ogni email contiene un link per annullare l'iscrizione.",
+    "unsubscribed_title": "Iscrizione annullata", "unsubscribed_text": "Non riceverai più le novità NOVA. Le email sugli ordini non cambiano.",
+    "invalid_title": "Questo link non funziona", "invalid_text": "Il link potrebbe essere scaduto. Iscriviti di nuovo dal fondo di qualsiasi pagina."
+  },
+  "docs": {
+    "todo_banner": "TODO: testo provvisorio. Da verificare con un avvocato prima dell'apertura del negozio.",
+    "help_shipping": {
+      "eyebrow": "Aiuto", "title": "Spedizioni", "lead": "Dove consegniamo, quanto costa e quanto tempo serve.",
+      "sections": [
+        { "h": "Dove consegniamo", "p": ["Consegniamo nei 27 paesi dell'Unione europea e in Norvegia, Islanda e Liechtenstein. Se il tuo paese non è nell'elenco al pagamento, scrivici."] },
+        { "h": "Costo", "p": ["La spedizione ha un costo fisso per ordine, indicato nel carrello prima del pagamento. TODO: confermare gli importi. I siti web pronti non hanno spedizione."] },
+        { "h": "Tempi", "p": ["Ogni pagina prodotto indica in quanti giorni lavorativi spediamo. La consegna richiede poi da 3 a 7 giorni lavorativi. TODO: confermare."] },
+        { "h": "Tracciamento", "p": ["Ti inviamo via email il numero di tracciamento quando l'ordine parte."] },
+        { "h": "Grandi quantità", "p": ["Online puoi ordinare fino a 200 pezzi per prodotto. Per quantità maggiori richiedi un preventivo: prezziamo insieme ordine e spedizione."] }
+      ]
+    },
+    "help_returns": {
+      "eyebrow": "Aiuto", "title": "Resi", "lead": "Come restituire un prodotto e cosa aspettarti.",
+      "sections": [
+        { "h": "Prodotti NFC", "p": ["Puoi restituire i prodotti NFC entro 14 giorni dalla consegna. Devono essere non usati e nella confezione originale. La spedizione di reso è a tuo carico."] },
+        { "h": "Siti web pronti", "p": ["Iniziamo a lavorare al sito su tua richiesta, subito dopo il pagamento. Una volta consegnato il sito, il diritto di recesso termina. Lo confermi con una casella prima di pagare."] },
+        { "h": "Prodotti difettosi", "p": ["I consumatori mantengono la garanzia legale di 2 anni per i prodotti difettosi. Gli acquirenti professionali non hanno diritto di recesso, ma possono far valere i difetti."] },
+        { "h": "Come avviare un reso", "p": ["Scrivi a orders@novaporto.eu indicando il numero d'ordine. Ti rispondiamo con l'indirizzo per il reso. Il rimborso torna sul metodo di pagamento che hai usato."] }
+      ]
+    },
+    "help_faq": {
+      "eyebrow": "Aiuto", "title": "Domande e risposte", "lead": "Risposte brevi sugli ordini nel negozio.",
+      "sections": [
+        { "h": "C'è un ordine minimo?", "p": ["No. Alcuni prodotti si vendono a multipli, per esempio gli adesivi a decine. Lo indica la pagina prodotto."] },
+        { "h": "I prezzi includono l'IVA?", "p": ["No. I prezzi sono IVA esclusa. L'IVA del tuo paese viene calcolata nella pagina di pagamento, prima di pagare. Le aziende possono inserire lì la partita IVA."] },
+        { "h": "Serve un account?", "p": ["No. Puoi sempre acquistare come ospite."] },
+        { "h": "Come posso pagare?", "p": ["Con carta, Apple Pay, Google Pay o Link, sulla pagina di pagamento sicura di Stripe. Non vediamo né conserviamo i dati della tua carta."] },
+        { "h": "Ricevo una fattura?", "p": ["Sì. Per ogni ordine pagato viene creata una fattura o ricevuta."] },
+        { "h": "Posso ordinare più di 200 pezzi?", "p": ["Sì, con un preventivo. Usa il pulsante Richiedi un preventivo in qualsiasi pagina."] }
+      ]
+    },
+    "legal_terms": {
+      "eyebrow": "Note legali", "title": "Condizioni di vendita", "lead": "Le condizioni che valgono quando ordini nel negozio.",
+      "sections": [
+        { "h": "Venditore", "p": ["TODO: ragione sociale, sede legale e partita IVA della società."] },
+        { "h": "Prezzi e pagamento", "p": ["I prezzi sono indicati IVA esclusa. L'IVA viene aggiunta al pagamento in base al tuo paese. Il pagamento è incassato da Stripe quando effettui l'ordine."] },
+        { "h": "Consegna", "p": ["Consegniamo nei paesi elencati nella pagina spedizioni. I tempi di consegna sono indicativi."] },
+        { "h": "Diritto di recesso", "p": ["I consumatori possono recedere dall'acquisto di prodotti NFC entro 14 giorni dalla consegna, come descritto nella pagina resi. Per i siti web pronti il diritto di recesso termina alla consegna del sito, se il lavoro è iniziato su tua richiesta."] },
+        { "h": "Garanzia", "p": ["I consumatori hanno la garanzia legale di 2 anni per i prodotti difettosi. Gli acquirenti professionali non hanno diritto di recesso, ma solo di far valere i difetti."] },
+        { "h": "Legge applicabile e controversie", "p": ["TODO: legge applicabile, foro competente e informazioni sulla risoluzione delle controversie dei consumatori."] }
+      ]
+    },
+    "legal_withdrawal": {
+      "eyebrow": "Note legali", "title": "Modulo di recesso tipo", "lead": "Compila e invia questo modulo solo se vuoi recedere dal tuo ordine.",
+      "sections": [
+        { "h": "Destinatario", "p": ["TODO: ragione sociale e indirizzo della società. Email: orders@novaporto.eu"] },
+        { "h": "Testo del modulo", "p": ["Con la presente notifico il recesso dal mio contratto di vendita dei seguenti beni:", "Ordinato il / ricevuto il:", "Numero d'ordine:", "Nome del consumatore:", "Indirizzo del consumatore:", "Data:"] },
+        { "h": "Come inviarlo", "p": ["Invia il testo compilato a orders@novaporto.eu. Ti confermiamo di averlo ricevuto."] }
+      ]
+    },
+    "legal_privacy": {
+      "eyebrow": "Note legali", "title": "Privacy", "lead": "Quali dati usa il negozio e chi li tratta per nostro conto.",
+      "sections": [
+        { "h": "Titolare del trattamento", "p": ["TODO: ragione sociale e indirizzo della società. Contatto: info@novaporto.eu"] },
+        { "h": "Cosa raccogliamo", "p": ["Quando ordini: nome, email, indirizzo di consegna e di fatturazione, partita IVA se la indichi, e cosa hai ordinato. Se crei un account: email, indirizzi salvati e preferenze. Non vediamo né conserviamo i dati della carta."] },
+        { "h": "Responsabili del trattamento", "p": ["Queste società trattano dati per nostro conto:"], "list": ["Stripe: pagamento, calcolo delle imposte, fatture e prevenzione delle frodi", "Supabase (regione UE, Francoforte): database di ordini e account, file caricati", "Resend: invio delle email sugli ordini e sull'account", "Cloudflare: hosting, sicurezza e protezione dai bot (Turnstile)", "Google: accesso con Google, solo se lo scegli"] },
+        { "h": "Cookie", "p": ["La memorizzazione necessaria conserva il carrello, la tua scelta sui cookie e la sessione, e Stripe imposta cookie antifrode sulla sua pagina di pagamento. I cookie di analisi e di marketing si usano solo se li accetti nelle impostazioni dei cookie."] },
+        { "h": "I tuoi diritti", "p": ["Puoi scaricare i tuoi dati o eliminare il tuo account dalle impostazioni dell'account, oppure scrivere a info@novaporto.eu. Fatture e ordini sono conservati per il tempo richiesto dalla legge."] }
+      ]
+    }
+  },
+  "client": {
+    "status": { "pending": "In attesa", "paid": "Pagato", "awaiting_details": "In attesa dei dati", "in_setup": "In configurazione", "ready_for_review": "Pronto da controllare", "packed": "Imballato", "shipped": "Spedito", "delivered": "Consegnato", "cancelled": "Annullato", "refunded": "Rimborsato", "partially_refunded": "Rimborsato in parte" },
+    "cart": {
+      "count_one": "{n} articolo nel carrello", "count_other": "{n} articoli nel carrello", "empty": "Il tuo carrello è vuoto.", "remove": "Rimuovi", "remove_named": "Rimuovi {name}",
+      "qty_named": "Quantità di {name}", "decrease_named": "Diminuisci la quantità di {name}", "increase_named": "Aumenta la quantità di {name}", "each": "cad.",
+      "added": "Aggiunto al carrello", "updating": "Aggiornamento…", "subtotal": "Subtotale", "shipping": "Spedizione", "vat": "IVA", "total": "Totale"
+    },
+    "stock": { "in_stock": "Disponibile", "only_left": "Solo {n} rimasti", "out": "Esaurito", "available": "Disponibile", "unknown": "Disponibilità non verificata" },
+    "product": {
+      "from": "Da", "reason_out": "Questa opzione è esaurita.", "reason_max": "Per più di {max} pezzi, richiedi un preventivo.", "reason_min": "La quantità minima è {min}.",
+      "reason_step": "Questo prodotto si vende a multipli di {step}.", "reason_stock": "Solo {n} rimasti. Riduci la quantità.", "reason_region": "Questo prodotto non è disponibile nella tua area.",
+      "bis_ok": "Grazie. Ti scriveremo quando torna disponibile.", "bis_error": "Inserisci un indirizzo email valido."
+    },
+    "shop": { "results_one": "{n} prodotto", "results_other": "{n} prodotti", "loading": "Aggiornamento di prezzi e disponibilità…", "error": "Non è stato possibile caricare prezzi e disponibilità aggiornati. Il carrello mostra sempre il prezzo corrente." },
+    "cartpage": {
+      "change_price": "Il prezzo di {name} è cambiato da {old} a {new}.", "change_unavailable": "{name} non è più disponibile ed è stato rimosso dal carrello.",
+      "change_stock": "Di {name} ne restano solo {n}. La quantità è stata ridotta.", "change_qty": "La quantità di {name} è stata portata a {n}.",
+      "shipping_tbd": "Scegli un paese", "shipping_none": "Nessuna spedizione", "delivery": "La consegna richiede da {min} a {max} giorni lavorativi dalla spedizione.",
+      "delivery_digital": "I siti web si consegnano online.", "err_country": "Scegli il paese di consegna.", "err_waiver": "Spunta questa casella per ordinare un sito web.",
+      "err_turnstile": "Completa il controllo di sicurezza e riprova.", "err_generic": "Non è stato possibile avviare il pagamento. Riprova.",
+      "err_stock": "Alcuni articoli non sono più disponibili in quella quantità. Il carrello è stato aggiornato.", "err_region": "Non spediamo ancora in quel paese.",
+      "err_rate": "Troppi tentativi. Aspetta un minuto e riprova.", "err_soon": "Il negozio non accetta ancora pagamenti.", "redirecting": "Ti portiamo al pagamento sicuro…"
+    },
+    "success": {
+      "paid_title": "Grazie. Il tuo ordine è confermato.", "paid_text": "L'ordine {number} è pagato.",
+      "pending_title": "Il pagamento è in corso", "pending_text": "La tua banca sta ancora confermando il pagamento dell'ordine {number}. Ti scriveremo quando sarà completato. Non devi pagare di nuovo.",
+      "timeout_title": "Stiamo ancora confermando il pagamento", "timeout_text": "Ci vuole più del solito. Non devi pagare di nuovo. Ti scriveremo appena sarà confermato.",
+      "cancelled_title": "Questo ordine non è stato pagato", "cancelled_text": "Non è stato addebitato nulla per l'ordine {number}. Il carrello non è cambiato.",
+      "missing_title": "Non troviamo questo pagamento", "missing_text": "Se hai pagato, riceverai comunque un'email di conferma. Altrimenti torna al carrello."
+    },
+    "form": {
+      "required": "Campo obbligatorio.", "email": "Inserisci un indirizzo email valido.", "sending": "Invio in corso…",
+      "sent": "Grazie. Abbiamo ricevuto il tuo messaggio e ti risponderemo via email.", "failed": "L'invio non è riuscito. Puoi anche scrivere a {email}.",
+      "turnstile": "Completa il controllo di sicurezza e riprova."
+    },
+    "auth": { "invalid": "Email o password non corrette.", "rate": "Troppi tentativi. Aspetta un minuto e riprova.", "error": "L'accesso non è disponibile in questo momento. Riprova più tardi.", "account": "Menu dell'account" },
+    "account": {
+      "saved": "Salvato.", "error": "Non ha funzionato. Riprova.", "sent": "Controlla la tua email. Se esiste un account con questo indirizzo, ti abbiamo inviato un link.",
+      "signup_sent": "Controlla la tua email per confermare l'indirizzo. Il link vale 24 ore.", "password_saved": "La password è stata cambiata.",
+      "email_change_sent": "Controlla il nuovo indirizzo: ti abbiamo inviato un link di conferma.", "weak_password": "Usa almeno 10 caratteri.",
+      "delete_confirm": "Scrivi DELETE in maiuscolo per confermare.", "active_plan": "Prima disdici gli abbonamenti attivi, in I miei abbonamenti.",
+      "verify_first": "Prima conferma il tuo indirizzo email.", "link_expired": "Il link è scaduto o è già stato usato. Chiedine uno nuovo.",
+      "link_failed": "L'accesso non è andato a buon fine. Riprova.", "remove": "Rimuovi", "edit": "Modifica", "default": "Predefinito", "no_addresses": "Nessun indirizzo salvato.",
+      "no_orders": "Non hai ancora ordini.", "next_payment": "Prossimo pagamento: {date}", "ends": "Termina il {date}", "monthly": "Mensile", "yearly": "Annuale",
+      "reorder_done": "Gli articoli sono stati aggiunti al carrello.", "welcome": "Il tuo indirizzo email è confermato. Benvenuto in NOVA.",
+      "linked": "Gli ordini fatti in precedenza con questa email sono stati aggiunti al tuo account.",
+      "invoice": "Fattura", "setup_cta": "Invia i dati del tuo sito", "review_cta": "Controlla il tuo sito", "reorder": "Ordina di nuovo", "manage_plan": "Gestisci l'abbonamento",
+      "no_plans": "Non hai abbonamenti.", "sign_in": "Accedi"
+    },
+    "track": { "not_found": "Non troviamo nessun ordine con questo numero e questo indirizzo email.", "placed": "Effettuato il", "carrier": "Corriere", "tracking": "Numero di tracciamento" },
+    "setup": {
+      "saved": "Grazie. Abbiamo ricevuto i tuoi dati.", "uploading": "Caricamento di {name}…", "upload_failed": "Non è stato possibile caricare {name}. Controlla tipo e dimensione.",
+      "approved": "Grazie. Il tuo sito è approvato.", "changes_sent": "Grazie. Abbiamo ricevuto le modifiche e ti scriveremo quando la nuova versione sarà pronta.",
+      "link_invalid": "Questo link è scaduto. Accedi al tuo account per aprire il modulo."
+    },
+    "newsletter": { "sent": "Controlla la tua email per confermare l'iscrizione." },
+    "plan": { "sign_in": "Accedi per attivare un abbonamento.", "verify": "Conferma il tuo indirizzo email per attivare un abbonamento.", "error": "Non è stato possibile attivare l'abbonamento. Riprova.", "soon": "Gli abbonamenti aprono insieme al negozio.", "country": "Scegli il paese di fatturazione." },
+    "admin": { "mfa_failed": "Il codice non è corretto." },
+    "lang_suggest": { "en": { "text": "This page is also available in English.", "open": "Open in English", "dismiss": "Close" } }
+  },
+  "email": {
+    "footer_help": "Domande? Rispondi a questa email.", "footer_company": "Dati aziendali",
+    "labels": { "order": "Ordine", "date": "Data", "item": "Articolo", "qty": "Qtà", "price": "Prezzo", "subtotal": "Subtotale", "shipping": "Spedizione", "tax": "IVA", "total": "Totale", "ship_to": "Consegna a", "customer": "Cliente", "status": "Stato", "from": "Da", "message": "Messaggio", "details": "Dettagli" },
+    "unsubscribe_text": "Ricevi questa email perché hai accettato di ricevere novità da NOVA. Per smettere:", "unsubscribe_link": "annulla l'iscrizione",
+    "order_confirmation": {
+      "subject": "Il tuo ordine NOVA {number}", "heading": "Grazie per il tuo ordine", "intro": "Abbiamo ricevuto il pagamento dell'ordine {number}. Ecco cosa hai ordinato.",
+      "next_goods": "Prossimi passi: prepariamo l'ordine e ti inviamo il numero di tracciamento quando parte.",
+      "next_website": "Prossimi passi: ti invieremo via email un modulo per i dati del tuo sito.", "invoice_button": "Vedi la fattura",
+      "returns": "Resi: i prodotti NFC si possono restituire entro 14 giorni dalla consegna, non usati e nella confezione originale."
+    },
+    "confirm_email": { "subject": "Conferma la tua email per NOVA", "heading": "Conferma la tua email", "body": ["Clicca il pulsante per confermare questo indirizzo e aprire il tuo account NOVA.", "Il link vale 24 ore. Se non ti sei registrato, ignora questa email."], "button": "Conferma la mia email" },
+    "magic_link": { "subject": "Il tuo link di accesso NOVA", "heading": "Accedi a NOVA", "body": ["Clicca il pulsante per accedere. Il link funziona una volta, per un'ora.", "Se non l'hai chiesto, ignora questa email."], "button": "Accedi" },
+    "reset_password": { "subject": "Reimposta la tua password NOVA", "heading": "Reimposta la password", "body": ["Clicca il pulsante per scegliere una nuova password. Il link funziona una volta, per un'ora.", "Se non l'hai chiesto, ignora questa email. La tua password resta la stessa."], "button": "Scegli una nuova password" },
+    "password_changed": { "subject": "La tua password NOVA è stata cambiata", "heading": "La password è stata cambiata", "body": ["La password del tuo account NOVA è appena stata cambiata.", "Se non sei stato tu, reimposta la password e rispondi subito a questa email."], "button": "" },
+    "email_changed": { "subject": "Il tuo indirizzo email NOVA sta cambiando", "heading": "Cambio di indirizzo email", "body": ["È stato chiesto di cambiare l'indirizzo email del tuo account NOVA. Il cambio vale quando il nuovo indirizzo viene confermato.", "Se non sei stato tu, rispondi subito a questa email."], "button": "" },
+    "welcome": { "subject": "Benvenuto in NOVA", "heading": "Benvenuto in NOVA", "body": ["La tua email è confermata e il tuo account è pronto.", "Nel tuo account puoi vedere gli ordini, scaricare le fatture, salvare indirizzi e scegliere quali email ricevere."], "button": "Apri il mio account" },
+    "payment_pending": { "subject": "Pagamento in corso per l'ordine {number}", "heading": "Il pagamento è in corso", "body": ["Abbiamo ricevuto il tuo ordine {number}. La tua banca sta ancora confermando il pagamento, e possono servire alcuni giorni lavorativi.", "Teniamo da parte i tuoi articoli e ti scriviamo quando il pagamento è confermato. Non devi pagare di nuovo."], "button": "" },
+    "payment_failed": { "subject": "Pagamento non riuscito per l'ordine {number}", "heading": "Il pagamento non è andato a buon fine", "body": ["Il pagamento dell'ordine {number} non è riuscito, quindi l'ordine è stato annullato e non è stato addebitato nulla.", "Puoi riprovare con un altro metodo di pagamento."], "button": "Vai al carrello" },
+    "setup_request": { "subject": "Inviaci i dati del tuo sito per l'ordine {number}", "heading": "Inviaci i dati del tuo sito", "body": ["Grazie per l'ordine {number}. Per configurare il tuo sito ci servono alcuni dati: nome dell'attività, testi, foto, logo e l'indirizzo web che vuoi.", "Compila il modulo al link qui sotto. Puoi tornarci finché non iniziamo il lavoro."], "button": "Compila il modulo" },
+    "setup_reminder": { "subject": "Promemoria: ci servono i dati del tuo sito ({number})", "heading": "Aspettiamo i tuoi dati", "body": ["Non abbiamo ancora ricevuto i dati per il tuo sito (ordine {number}).", "Appena li invii, iniziamo il lavoro."], "button": "Compila il modulo" },
+    "ready_for_review": { "subject": "Il tuo sito è pronto da controllare ({number})", "heading": "Il tuo sito è pronto da controllare", "body": ["Il sito dell'ordine {number} è pronto. Apri il link per vedere l'anteprima, poi approvalo o dicci cosa cambiare.", "Il sito va online quando lo approvi."], "button": "Controlla il mio sito" },
+    "back_in_stock": { "subject": "{name} è di nuovo disponibile", "heading": "Di nuovo disponibile", "body": ["{name} è di nuovo disponibile. Ci avevi chiesto di avvisarti.", "Ti inviamo questa email una sola volta."], "button": "Vedi il prodotto" },
+    "shipped": { "subject": "Il tuo ordine {number} è stato spedito", "heading": "Il tuo ordine è in viaggio", "body": ["L'ordine {number} è partito dal nostro magazzino.", "Corriere: {carrier}. Numero di tracciamento: {tracking}."], "button": "Traccia il pacco" },
+    "delivered_review": { "subject": "Com'è andato l'ordine {number}?", "heading": "Com'è andata?", "body": ["Il tuo ordine {number} è stato consegnato. Speriamo che sia tutto come ti aspettavi.", "Se qualcosa non va, o se hai un minuto per raccontarci com'è andata, rispondi a questa email."], "button": "Scrivici" },
+    "refund_issued": { "subject": "Rimborso per l'ordine {number}", "heading": "Il rimborso è in arrivo", "body": ["Abbiamo rimborsato {amount} per l'ordine {number}.", "Torna sul metodo di pagamento che hai usato. Di solito le banche impiegano da 5 a 10 giorni lavorativi per mostrarlo."], "button": "" },
+    "order_cancelled": { "subject": "L'ordine {number} è stato annullato", "heading": "Il tuo ordine è stato annullato", "body": ["Abbiamo annullato l'ordine {number}. Se hai pagato, l'importo torna sul tuo metodo di pagamento e ti scriviamo quando il rimborso è fatto.", "Se non te lo aspettavi, rispondi a questa email."], "button": "" },
+    "invoice": { "subject": "Fattura per l'ordine {number}", "heading": "La tua fattura", "body": ["Ecco la fattura dell'ordine {number}. Conservala per i tuoi documenti."], "button": "Vedi la fattura" },
+    "plan_renewed": { "subject": "Ricevuta del tuo abbonamento NOVA: {name}", "heading": "Pagamento dell'abbonamento ricevuto", "body": ["Abbiamo ricevuto {amount} per il tuo abbonamento {name}.", "Prossimo pagamento: {date}. Puoi aggiornare la carta o disdire in qualsiasi momento dal tuo account. La disdetta vale alla fine del periodo già pagato."], "button": "Apri il mio account" },
+    "plan_payment_failed": { "subject": "Pagamento non riuscito per il tuo abbonamento NOVA", "heading": "Non siamo riusciti a incassare l'abbonamento", "body": ["Il pagamento del tuo abbonamento {name} non è riuscito.", "Aggiorna la carta. Riproveremo automaticamente nei prossimi giorni."], "button": "Aggiorna la carta" },
+    "plan_cancelled": { "subject": "Il tuo abbonamento NOVA {name} è disdetto", "heading": "Il tuo abbonamento è disdetto", "body": ["Il tuo abbonamento {name} è disdetto. Resta attivo fino alla fine del periodo già pagato ({date}).", "Puoi attivare un nuovo abbonamento in qualsiasi momento."], "button": "Apri il mio account" },
+    "newsletter_confirm": { "subject": "Conferma l'iscrizione alla newsletter NOVA", "heading": "Conferma l'iscrizione", "body": ["Clicca il pulsante per ricevere novità e offerte da NOVA, circa una volta al mese.", "Se non l'hai chiesto, ignora questa email e non ti scriveremo."], "button": "Sì, iscrivimi" },
+    "cart_reminder": { "subject": "Hai lasciato qualcosa nel carrello NOVA", "heading": "Ti interessa ancora?", "body": ["Hai lasciato degli articoli nel carrello. Sono ancora lì se vuoi completare l'ordine.", "Prezzi e disponibilità vengono ricontrollati quando apri il carrello."], "button": "Torna al carrello" }
+  }
+}

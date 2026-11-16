@@ -330,3 +330,31 @@ dialog::backdrop { background: var(--scrim); }
 /* ---------- Small corrections ---------- */
 .site-footer ul { list-style: none; }
 .field > label.check { display: flex; }
+
+/* ---------- Phase 2: accounts, admin, footer news, language ---------- */
+.btn--provider { background: var(--bg-page); border-color: var(--provider-border); color: var(--provider-text); }
+.btn--provider:hover { background: var(--tint-hover); }
+.btn--provider img { width: var(--provider-mark); height: var(--provider-mark); }
+.or-rule { display: flex; align-items: center; gap: var(--s4); }
+.or-rule::before, .or-rule::after { content: ""; flex: 1; height: var(--border-w); background: var(--border-subtle); }
+.split--account { grid-template-columns: var(--account-nav) minmax(0, 1fr); }
+.account-nav ul { display: grid; gap: var(--s1); border-left: var(--border-w) solid var(--border-subtle); }
+.account-nav a { display: block; padding: var(--s3) var(--s4); text-decoration: none; border-left: var(--rule-w) solid transparent; margin-left: calc(var(--border-w) * -1); }
+.account-nav a[aria-current="page"] { border-left-color: var(--action-primary); font-weight: var(--fw-semibold); }
+@media (max-width: 995px) { .split--account { grid-template-columns: minmax(0, 1fr); } .account-nav ul { display: flex; flex-wrap: wrap; border-left: var(--s0); } .account-nav a { border: var(--border-w) solid var(--border-subtle); border-radius: var(--radius); margin: var(--s0); } }
+.select--sm { width: auto; min-height: var(--control-sm); padding: var(--s1) var(--s3); font-size: var(--fs-small); }
+.site-header--glass .select--sm { background: transparent; color: inherit; border-color: var(--glass-border); }
+.site-header--glass.is-solid .select--sm { border-color: var(--border); }
+.footer-news { margin-top: var(--s6); max-width: var(--intro-max); }
+.footer-news .row { flex-wrap: nowrap; gap: var(--s3); }
+.footer-news .input { min-width: var(--s0); }
+.address-card { display: grid; gap: var(--s3); }
+.lang-suggest { position: fixed; right: var(--s4); top: calc(var(--header-h) + var(--s4)); z-index: var(--z-banner); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); max-width: calc(100% - var(--s6)); padding: var(--s4); background: var(--bg-page); border: var(--border-w) solid var(--border); border-radius: var(--radius); }
+code.mono { word-break: break-all; }
+@media (max-width: 767px) { .header-actions .select--sm { display: none; } }
+
+/* Long values (emails, payment ids, log lines) wrap instead of widening the page */
+.spec td, .spec th { overflow-wrap: anywhere; }
+.split > *, .split--account > * { min-width: var(--s0); }
+.account-nav ul { list-style: none; }
+.footer-news .btn { white-space: nowrap; }

@@ -349,7 +349,7 @@ $$;
 
 create function public.api_email_get(payload jsonb)
 returns jsonb language sql stable security definer set search_path = public as $$
-  select to_jsonb(e) from email_log e where e.id = (payload ->> 'id')::bigint
+  select to_jsonb(e) from email_log e where e.id = ($1 ->> 'id')::bigint  -- $1: email_log also has a column called payload
 $$;
 
 -- ---------- Website set-up and review ----------

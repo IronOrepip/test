@@ -175,6 +175,7 @@ document.addEventListener('nova-cart-added', (e) => openCartDrawer(e.detail?.tri
 // ---------- Account icon ----------
 api('/api/auth/me').then((me) => {
   if (!me.signed_in) return;
+  syncCart();
   const link = $('[data-account]');
   const menu = $('[data-account-menu]');
   $('[data-account-label]').textContent = t('auth.account');
@@ -188,3 +189,59 @@ api('/api/auth/me').then((me) => {
   document.addEventListener('click', (e) => { if (!e.target.closest('.account-menu')) toggle(false); });
   $('[data-sign-out]').addEventListener('click', async () => { await api('/api/auth/sign-out', { method: 'POST', body: {} }).catch(() => {}); location.href = url('/'); });
 }).catch(() => {});
+
+// ---------- Saved cart: merged with the account on sign-in, then kept in step ----------
+let syncTimer;
+function syncCart() {
+  const push = (merge) => api('/api/account/cart', { method: 'POST', body: { items: cart.read(), merge, lang: data.lang } });
+  let first = true;
+  try { first = !sessionStorage.getItem('nova-cart-merged'); } catch { /* storage unavailable */ }
+  if (first) {
+    push(true).then((out) => {
+      try { sessionStorage.setItem('nova-cart-merged', '1'); } catch { /* ignore */ }
+      if (JSON.stringify(out.items) !== JSON.stringify(cart.read())) cart.write(out.items);
+    }).catch(() => {});
+  }
+  document.addEventListener('nova-cart', () => { clearTimeout(syncTimer); syncTimer = setTimeout(() => push(false).catch(() => {}), 800); });
+}
+
+// ---------- Footer newsletter: double opt-in ----------
+for (const form of $$('[data-newsletter]')) {
+  let widget;
+  form.addEventListener('focusin', () => { widget ||= mountTurnstile($('[data-turnstile]', form)); }, { once: true });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const out = $('[data-news-status]', form);
+    const email = form.elements.email;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { out.textContent = t('form.email'); email.focus(); return; }
+    try {
+      const ts = await (widget ||= mountTurnstile($('[data-turnstile]', form)));
+      await api('/api/newsletter', { method: 'POST', body: { email: email.value.trim(), lang: data.lang, source: 'footer', turnstile: ts.token() } });
+      out.textContent = t('newsletter.sent');
+      form.reset();
+    } catch (err) {
+      out.textContent = err.code === 'turnstile_failed' ? t('form.turnstile') : t('form.failed', { email: data.quoteEmail });
+    }
+  });
+}
+
+// ---------- Language switcher keeps the visitor on the same page ----------
+const prefixes = [...new Set($$('[data-lang-switch] option[value]').map((o) => o.value).filter(Boolean))];
+const barePath = () => { let p = location.pathname; for (const pre of prefixes) if (p === pre || p.startsWith(`${pre}/`)) p = p.slice(pre.length) || '/'; return p; };
+for (const select of $$('[data-lang-switch]')) {
+  select.addEventListener('change', () => { if (select.value !== (data.prefix || '')) location.href = `${select.value}${barePath()}${location.search}`; });
+}
+// A small, dismissible suggestion. Never an automatic redirect.
+(() => {
+  const want = (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2)).find((l) => l !== data.lang && data.strings.lang_suggest?.[l]);
+  let dismissed = false;
+  try { dismissed = Boolean(localStorage.getItem('nova-lang-dismissed')); } catch { /* ignore */ }
+  const option = $$('[data-lang-switch] option[value]').find((o) => o.getAttribute('lang') === want);
+  if (!want || dismissed || !option) return;
+  const s = data.strings.lang_suggest[want];
+  const box = h('div', { class: 'lang-suggest', role: 'region', 'aria-label': s.text, lang: want },
+    h('p', { class: 'small', text: s.text }),
+    h('a', { class: 'btn btn--sm btn--secondary', href: `${option.value}${barePath()}${location.search}`, text: s.open }),
+    h('button', { class: 'btn btn--sm btn--outline', type: 'button', text: s.dismiss, onclick: () => { try { localStorage.setItem('nova-lang-dismissed', '1'); } catch { /* ignore */ } box.remove(); } }));
+  document.body.append(box);
+})();

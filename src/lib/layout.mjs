@@ -57,10 +57,9 @@ function header(ctx, page) {
   ];
   const nav = links.map(([id, href, label]) => `<a href="${href}"${current(id)}>${label}</a>`).join('');
   const quoteClass = page.orange === 'header' ? 'btn--primary' : 'btn--outline';
-  const langs = ctx.site.languages.length > 1
-    ? `<label class="sr-only" for="lang-switch">${t('nav.language')}</label><select class="select" id="lang-switch" data-lang-switch>${ctx.site.languages
-        .map((l) => `<option value="${l.prefix}"${l.code === ctx.lang ? ' selected' : ''}>${esc(l.label)}</option>`).join('')}</select>`
-    : '';
+  // Language switcher. Russian is shown as coming soon and cannot be chosen yet.
+  const langs = `<label class="sr-only" for="lang-switch">${t('nav.language')}</label><select class="select select--sm" id="lang-switch" data-lang-switch>${ctx.site.languages
+    .map((l) => `<option value="${l.prefix}" lang="${l.code}"${l.code === ctx.lang ? ' selected' : ''}>${l.flag} ${l.code.toUpperCase()}</option>`).join('')}<option disabled>${ctx.site.languageSoon.flag} ${ctx.site.languageSoon.code.toUpperCase()} (${t('nav.language_soon')})</option></select>`;
   return `<header class="site-header${page.glassHeader ? ' site-header--glass' : ''}" data-header>
   <div class="wrap site-header-bar">
     <button class="icon-btn menu-toggle" type="button" data-open="nav-drawer" aria-haspopup="dialog">${icon.menu}<span class="sr-only">${t('nav.open_menu')}</span></button>
@@ -71,7 +70,7 @@ function header(ctx, page) {
       <div class="account-menu">
         <a class="icon-btn account-link" href="${url('/account/sign-in/')}" data-account>${icon.user}<span class="sr-only" data-account-label>${t('nav.sign_in')}</span></a>
         <div class="account-menu-list" data-account-menu hidden>
-          <a href="${url('/admin/')}" data-admin-link hidden>${t('nav.admin')}</a>
+          <a href="${url('/account/orders/')}">${t('nav.orders')}</a><a href="${url('/account/')}">${t('nav.account')}</a><a href="/admin/" data-admin-link hidden>${t('nav.admin')}</a>
           <button type="button" data-sign-out>${t('nav.sign_out')}</button>
         </div>
       </div>
@@ -83,7 +82,7 @@ function header(ctx, page) {
 <dialog class="drawer drawer--nav" id="nav-drawer" aria-label="${t('nav.main')}">
   <div class="drawer-inner">
     <div class="drawer-head">${logo()}<button class="icon-btn" type="button" data-close>${icon.close}<span class="sr-only">${t('nav.close_menu')}</span></button></div>
-    <nav class="drawer-body drawer-nav" aria-label="${t('nav.main')}">${nav}<a href="${url('/cart/')}">${t('nav.cart')}</a><a href="${url('/account/sign-in/')}">${t('nav.sign_in')}</a><a href="${url('/help/shipping/')}">${t('footer.shipping')}</a><a href="${url('/help/returns/')}">${t('footer.returns')}</a></nav>
+    <nav class="drawer-body drawer-nav" aria-label="${t('nav.main')}">${nav}<a href="${url('/cart/')}">${t('nav.cart')}</a><a href="${url('/account/')}">${t('nav.account')}</a><a href="${url('/track/')}">${t('footer.track')}</a><a href="${url('/help/shipping/')}">${t('footer.shipping')}</a><a href="${url('/help/returns/')}">${t('footer.returns')}</a></nav>
   </div>
 </dialog>`;
 }
@@ -91,19 +90,21 @@ function header(ctx, page) {
 function footer(ctx) {
   const { t, url, site } = ctx;
   const cats = site.categories.map((c) => `<li><a href="${url(`/shop/${c}/`)}">${t(`categories.${c}.name`)}</a></li>`).join('');
-  return `<footer class="site-footer">
+  return `<footer class="site-footer on-dark">
   <div class="wrap">
     <div class="footer-grid">
-      <div><a class="brand" href="${url('/')}" aria-label="${t('nav.logo_label')}">${logo()}</a><p>${t('footer.tagline')}</p></div>
+      <div><a class="brand" href="${url('/')}" aria-label="${t('nav.logo_label')}">${logo()}</a><p>${t('footer.tagline')}</p>
+        <form class="footer-news stack" data-newsletter novalidate><h2 class="label">${t('footer.news_title')}</h2><p>${t('footer.news_text')}</p><label class="sr-only" for="fn-email">${t('footer.news_email')}</label><div class="row"><input class="input" id="fn-email" name="email" type="email" autocomplete="email" placeholder="${t('footer.news_email')}" required><button class="btn btn--secondary" type="submit">${t('footer.news_submit')}</button></div><div data-turnstile></div><p class="small" data-news-status role="status"></p></form></div>
       <nav aria-label="${t('footer.quick_links')}"><h2 class="label">${t('footer.quick_links')}</h2><ul>
         <li><a href="${url('/')}">${t('nav.home')}</a></li>
         <li><a href="${url('/shop/')}">${t('nav.shop')}</a></li>
         <li><a href="${url('/about/')}">${t('nav.about')}</a></li>
         <li><a href="${url('/contact/')}">${t('nav.contact')}</a></li>
+        <li><a href="${url('/account/')}">${t('footer.account')}</a></li>
         <li><a href="${url('/contact/')}" data-quote>${t('cta.quote')}</a></li>
       </ul></nav>
       <nav aria-label="${t('footer.shop')}"><h2 class="label">${t('footer.shop')}</h2><ul>
-        <li><a href="${url('/shop/')}">${t('footer.all_products')}</a></li>${cats}
+        <li><a href="${url('/shop/')}">${t('footer.all_products')}</a></li>${cats}<li><a href="${url('/track/')}">${t('footer.track')}</a></li>
       </ul></nav>
       <nav aria-label="${t('footer.help')}"><h2 class="label">${t('footer.help')}</h2><ul>
         <li><a href="${url('/help/shipping/')}">${t('footer.shipping')}</a></li>

@@ -18,7 +18,7 @@ export async function loadCatalogue(lang) {
   return seed.products.filter((p) => p.active).sort((a, b) => a.sort - b.sort).map((p) => ({
     ...p,
     tr: p.translations[lang] || p.translations[site.defaultLang],
-    fromPrice: Math.min(...p.price_breaks.filter((b) => b.currency === 'EUR' && !b.variant_id).map((b) => b.unit_amount))
+    fromPrice: Math.min(...p.price_breaks.filter((b) => b.currency === 'EUR' && !b.variant_id && (b.billing || 'one_off') === 'one_off').map((b) => b.unit_amount))
   }));
 }
 
@@ -45,7 +45,9 @@ async function build() {
       const s = typeof v === 'string' ? v : String(v);
       return escText(vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] ?? m)) : s);
     };
-    t.raw = lookup;
+    const deep = (base, over) => (over && typeof over === 'object' && !Array.isArray(over) ? Object.fromEntries([...new Set([...Object.keys(base || {}), ...Object.keys(over)])].map((k) => [k, k in over ? deep(base?.[k], over[k]) : base[k]])) : over ?? base);
+    // The browser strings: English underneath, this language on top, so a missing key never shows as a raw key.
+    t.raw = (key) => (key === 'client' ? deep(get(fallback, 'client'), get(dict, 'client')) : lookup(key));
     const regionNames = new Intl.DisplayNames([language.locale], { type: 'region' });
     const money = new Intl.NumberFormat(language.locale, { style: 'currency', currency: 'EUR' });
     const ctx = {

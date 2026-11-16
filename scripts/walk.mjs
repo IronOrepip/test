@@ -121,6 +121,90 @@ async function walk(width) {
   await context.close();
 }
 
+// Phase 2: account area, tracking, plans, Italian pages and the admin tools.
+async function walk2(width) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce', locale: 'en-GB' });
+  const page = await context.newPage();
+  page.on('console', (m) => { if (m.type() === 'error' && !/401|Unauthorized/.test(m.text())) note(`[${width}] console: ${m.text()}`); });
+  page.on('pageerror', (e) => note(`[${width}] page error: ${e.message}`));
+  page.on('response', (r) => { if (r.url().includes('/api/') && r.status() >= 400 && !r.url().includes('/api/auth/me')) note(`[${width}] ${r.status()} ${r.url().replace(dev.origin, '')}`); });
+  const shot = async (name) => {
+    await page.waitForTimeout(300);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) note(`[${width}] ${name}: page scrolls sideways by ${overflow}px`);
+    const orange = await page.evaluate(() => [...document.querySelectorAll('.btn--primary')].filter((b) => b.checkVisibility()).length);
+    if (orange > 1) note(`[${width}] ${name}: ${orange} orange buttons visible`);
+    await page.screenshot({ path: join(shots, `${width}-p2-${name}.png`), fullPage: true });
+  };
+  const go = (path) => page.goto(`${dev.origin}${path}`, { waitUntil: 'networkidle' });
+  await go('/');
+  await page.getByRole('button', { name: 'Reject all' }).click();
+
+  // A paid order for the customer, so the account has something to show.
+  const placed = await page.evaluate(async () => {
+    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: [{ product_id: 'NFC-TAG-EPOXY', variant_id: 'NFC-TAG-EPOXY-BLK', quantity: 3 }], country: 'IT', lang: 'en' }) });
+    return r.json();
+  });
+  const sess = dev.services.sessions.get(placed.url.split('/pay/')[1]);
+  sess.email = USERS.customer.email; sess.status = 'complete'; sess.payment_status = 'paid';
+  await dev.services.sendEvent('checkout.session.completed', dev.services.sessionObject(sess));
+  await dev.settle();
+
+  await go('/account/sign-in/');
+  await shot('01-sign-in');
+  await page.locator('#si-email').fill(USERS.customer.email);
+  await page.locator('#si-password').fill(USERS.customer.password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.waitForURL('**/account/');
+  await page.locator('[data-content]:not([hidden])').waitFor();
+  await shot('02-account');
+  await go('/account/orders/');
+  await page.locator('[data-orders] a').first().waitFor();
+  await shot('03-orders');
+  await page.locator('[data-orders] a', { hasText: placed.order_number }).click();
+  await page.waitForURL(`**/account/orders/${placed.order_number}/`);
+  await page.locator('[data-content]:not([hidden])').waitFor();
+  await shot('04-order-detail');
+  await go('/account/addresses/');
+  await page.locator('[data-content]:not([hidden])').waitFor();
+  await page.getByRole('button', { name: 'Add an address' }).click();
+  await shot('05-addresses');
+  await go('/account/settings/');
+  await page.locator('[data-content]:not([hidden])').waitFor();
+  await shot('06-settings');
+  await go('/products/personalised-nfc-tag/');
+  await page.waitForFunction(() => document.querySelector('[data-stock]')?.textContent !== 'Checking stock');
+  await shot('07-product-with-plan');
+  await go('/account/sign-up/');
+  await shot('08-sign-up');
+  await page.context().clearCookies();
+  await go('/track/');
+  await page.locator('#tr-number').fill(placed.order_number);
+  await page.locator('#tr-email').fill(USERS.customer.email);
+  await page.getByRole('button', { name: 'Show status' }).click();
+  await page.locator('[data-track-result]:not([hidden])').waitFor();
+  await shot('09-track');
+  await go('/it/');
+  await shot('10-it-home');
+  await go('/it/products/personalised-nfc-tag/');
+  await shot('11-it-product');
+
+  // Admin: order detail and stock.
+  await go('/account/sign-in/?next=/admin/');
+  await page.locator('#si-email').fill(USERS.admin.email);
+  await page.locator('#si-password').fill(USERS.admin.password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.waitForURL('**/admin/');
+  await page.locator('[data-admin-rows] tr').first().waitFor();
+  await go(`/admin/order/?number=${placed.order_number}`);
+  await page.locator('[data-admin-content]:not([hidden])').waitFor();
+  await shot('12-admin-order');
+  await go('/admin/stock/');
+  await page.locator('[data-stock-rows] tr').first().waitFor();
+  await shot('13-admin-stock');
+  await context.close();
+}
+
 // Keyboard only: reach and operate the product page, the mini cart and the cart without a mouse.
 async function keyboard() {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -158,6 +242,7 @@ async function keyboard() {
 try {
   for (const width of [375, 768, 996, 1280]) { console.log(`walking at ${width}px`); await walk(width); }
   await keyboard();
+  for (const width of [375, 1280]) { console.log(`phase 2 walk at ${width}px`); await walk2(width); }
 } catch (e) {
   note(`walk stopped: ${e.message.split('\n').slice(0, 14).join(' | ')}`);
 } finally {

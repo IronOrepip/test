@@ -18,7 +18,9 @@ not_found_handling = "404-page"
 ENVIRONMENT = "production"
 SHOP_LIVE = "false"            # stays false until the company exists and I switch it on
 SITE_URL = "https://novaporto.eu"
-ADMIN_REQUIRE_MFA = "false"    # becomes "true" in phase 2, once two-step sign-in can be enrolled
+ADMIN_REQUIRE_MFA = "false"    # set to "true" after your first admin sign-in (see README)
+GOOGLE_SIGN_IN = "true"
+APPLE_SIGN_IN = "false"      # needs the paid Apple Developer Program
 
 [triggers]
 crons = ["*/10 * * * *"]       # retries failed emails
@@ -40,6 +42,8 @@ ENVIRONMENT = "staging"
 SHOP_LIVE = "false"
 SITE_URL = "https://staging.novaporto.eu"
 ADMIN_REQUIRE_MFA = "false"
+GOOGLE_SIGN_IN = "true"
+APPLE_SIGN_IN = "false"
 
 [env.staging.triggers]
 crons = ["*/10 * * * *"]

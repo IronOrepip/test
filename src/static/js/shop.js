@@ -15,7 +15,7 @@ async function loadLive() {
     for (const card of cards) {
       const p = live[card.dataset.id];
       if (!p) continue;
-      const base = p.price_breaks.filter((b) => !b.variant_id).map((b) => b.unit_amount);
+      const base = p.price_breaks.filter((b) => !b.variant_id && (b.billing || 'one_off') === 'one_off').map((b) => b.unit_amount);
       if (base.length) {
         const from = Math.min(...base);
         card.dataset.price = from;

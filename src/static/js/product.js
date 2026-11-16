@@ -109,10 +109,34 @@ track('view_item', { item_id: p.id, item_name: p.name });
 api(`/api/products?id=${encodeURIComponent(p.id)}`).then(({ products }) => {
   const livep = products[0];
   if (!livep) return;
-  breaks = livep.price_breaks.map((b) => ({ v: b.variant_id || null, min: b.min_quantity, amount: b.unit_amount }));
+  breaks = livep.price_breaks.filter((b) => (b.billing || 'one_off') === 'one_off').map((b) => ({ v: b.variant_id || null, min: b.min_quantity, amount: b.unit_amount }));
   stock = Object.fromEntries(livep.variants.map((v) => [v.id, v]));
   // Preselect the first option that is in stock.
   const radios = [...form.querySelectorAll('input[name="variant"][type="radio"]')];
   if (radios.length && stock[variantId()]?.state === 'out') { const ok = radios.find((r) => stock[r.value]?.state !== 'out'); if (ok) ok.checked = true; }
   render();
 }).catch(render);
+
+// ---------- Plans: monthly or yearly, paid on Stripe, need a verified account ----------
+const planBox = document.querySelector('[data-plan]');
+if (planBox) {
+  const err = planBox.querySelector('[data-plan-error]');
+  const show = (msg) => { err.hidden = !msg; err.querySelector('span').textContent = msg || ''; };
+  const country = planBox.querySelector('#plan-country');
+  try { const saved = JSON.parse(localStorage.getItem('nova-country-v1')); if (saved && [...country.options].some((o) => o.value === saved)) country.value = saved; } catch { /* ignore */ }
+  planBox.querySelector('[data-plan-start]').addEventListener('click', async (e) => {
+    show('');
+    if (!country.value) { show(t('plan.country')); country.focus(); return; }
+    const waiver = planBox.querySelector('[data-plan-waiver]');
+    if (waiver && !waiver.checked) { show(t('cartpage.err_waiver')); waiver.focus(); return; }
+    e.currentTarget.disabled = true;
+    try {
+      const out = await api('/api/plan', { method: 'POST', body: { product_id: p.id, billing: new FormData(form).get('plan_billing'), country: country.value, waiver: Boolean(waiver?.checked), lang: data.lang } });
+      location.href = out.url;
+    } catch (error) {
+      e.currentTarget.disabled = false;
+      if (error.status === 401) { location.href = `${data.prefix || ''}/account/sign-in/?next=${encodeURIComponent(location.pathname)}`; return; }
+      show(error.code === 'email_not_verified' ? t('plan.verify') : error.code === 'shop_closed' ? t('plan.soon') : error.code === 'region_unavailable' ? t('cartpage.err_region') : t('plan.error'));
+    }
+  });
+}

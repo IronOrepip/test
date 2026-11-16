@@ -1,6 +1,6 @@
 // Local stand-ins for the outside services, used by `npm run dev`, the tests and the Playwright walk:
 //  - a real Postgres (embedded) with the migrations applied and the Supabase roles and auth schema stubbed
-//  - Supabase REST (rpc only) and Supabase Auth (password sign-in for two fixed users)
+//  - Supabase REST (rpc only), Supabase Auth (passwords, one-time links, Google with PKCE) and Storage
 //  - Stripe Checkout (create/retrieve a session, a plain pay page, signed webhooks)
 //  - Resend (emails are captured to memory and to .dev/emails)
 //  - Turnstile siteverify (token "pass" succeeds)
@@ -82,6 +82,13 @@ export async function startServices({ port = 8788, dbPort = 54329, workerUrl = (
   const emails = [];
   const sessions = new Map();
   const tokens = new Map();
+  // Signed-in users. The two fixed users exist from the start; sign-ups and Google add more.
+  const users = new Map(Object.values(USERS).map((x) => [x.id, { ...x, confirmed: true }]));
+  const links = new Map();
+  const codes = new Map();
+  const storage = new Map();
+  const subs = new Map();
+  const publicUser = (x) => ({ id: x.id, email: x.email, email_confirmed_at: x.confirmed ? new Date().toISOString() : null, factors: [] });
   const state = { failEmails: false };
   mkdirSync(emailDir, { recursive: true });
   const base = `http://localhost:${port}`;
@@ -147,22 +154,87 @@ export async function startServices({ port = 8788, dbPort = 54329, workerUrl = (
         const { payload } = JSON.parse(await readBody(req));
         return send(res, 200, await rpc(m[1], payload));
       }
-      // ---- Supabase Auth ----
+      // ---- Supabase Auth: users, one-time links, Google (PKCE) ----
+      const bearer = (req.headers.authorization || '').replace('Bearer ', '');
+      const issue = (user, aal = 'aal1') => {
+        const access = fakeJwt({ sub: user.id, email: user.email, aal, n: randomUUID() });
+        tokens.set(access, user);
+        return { access_token: access, refresh_token: `refresh-${user.id}`, expires_in: 3600, user: publicUser(user) };
+      };
       if (path === '/auth/v1/token' && req.method === 'POST') {
         const body = JSON.parse(await readBody(req));
+        const grant = u.searchParams.get('grant_type');
         let user;
-        if (u.searchParams.get('grant_type') === 'password') user = Object.values(USERS).find((x) => x.email === body.email && x.password === body.password);
-        else user = Object.values(USERS).find((x) => `refresh-${x.id}` === body.refresh_token);
+        if (grant === 'password') user = [...users.values()].find((x) => x.email === body.email && x.password === body.password && x.confirmed);
+        else if (grant === 'pkce') { user = users.get(codes.get(body.auth_code)); codes.delete(body.auth_code); }
+        else user = [...users.values()].find((x) => `refresh-${x.id}` === body.refresh_token);
         if (!user) return send(res, 400, { error: 'invalid_grant' });
-        const access = fakeJwt({ sub: user.id, email: user.email, aal: 'aal1' });
-        tokens.set(access, user);
-        return send(res, 200, { access_token: access, refresh_token: `refresh-${user.id}`, expires_in: 3600, user: { id: user.id, email: user.email } });
+        return send(res, 200, issue(user));
+      }
+      if (path === '/auth/v1/admin/generate_link' && req.method === 'POST') {
+        const body = JSON.parse(await readBody(req));
+        let user = [...users.values()].find((x) => x.email === String(body.email).toLowerCase());
+        if (body.type === 'signup') {
+          if (user) return send(res, 422, { msg: 'already registered' });
+          user = { id: randomUUID(), email: String(body.email).toLowerCase(), password: body.password, confirmed: false };
+          users.set(user.id, user);
+          await db.pool.query('insert into auth.users (id, email) values ($1, $2)', [user.id, user.email]);
+        } else if (!user) return send(res, 404, { msg: 'user not found' });
+        const token = randomUUID().replace(/-/g, '');
+        links.set(token, { type: body.type, id: user.id });
+        return send(res, 200, { hashed_token: token, properties: { hashed_token: token } });
+      }
+      if (path === '/auth/v1/verify' && req.method === 'POST') {
+        const body = JSON.parse(await readBody(req));
+        const link = links.get(body.token_hash);
+        if (!link || link.type !== body.type) return send(res, 403, { msg: 'expired' });
+        links.delete(body.token_hash);
+        const user = users.get(link.id);
+        if (!user.confirmed) { user.confirmed = true; await db.pool.query('update auth.users set email_confirmed_at = now() where id = $1', [user.id]); }
+        return send(res, 200, issue(user));
+      }
+      if (path === '/auth/v1/authorize') {
+        let user = [...users.values()].find((x) => x.email === 'google.user@example.test');
+        if (!user) {
+          user = { id: randomUUID(), email: 'google.user@example.test', confirmed: true };
+          users.set(user.id, user);
+          await db.pool.query('insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())', [user.id, user.email]);
+        }
+        const code = randomUUID();
+        codes.set(code, user.id);
+        return send(res, 302, '', { Location: `${u.searchParams.get('redirect_to')}?code=${code}` });
       }
       if (path === '/auth/v1/user') {
-        const user = tokens.get((req.headers.authorization || '').replace('Bearer ', ''));
-        return user ? send(res, 200, { id: user.id, email: user.email }) : send(res, 401, { error: 'unauthorized' });
+        const user = tokens.get(bearer);
+        if (!user || !users.has(user.id)) return send(res, 401, { error: 'unauthorized' });
+        if (req.method === 'PUT') {
+          const body = JSON.parse(await readBody(req));
+          if (body.password) user.password = body.password;
+          if (body.email) user.pendingEmail = body.email;
+        }
+        return send(res, 200, publicUser(user));
       }
-      if (path === '/auth/v1/logout') { tokens.delete((req.headers.authorization || '').replace('Bearer ', '')); return send(res, 204, {}); }
+      m = /^\/auth\/v1\/admin\/users\/([\w-]+)$/.exec(path);
+      if (m && req.method === 'DELETE') {
+        users.delete(m[1]);
+        await db.pool.query('delete from auth.users where id = $1', [m[1]]);
+        return send(res, 200, {});
+      }
+      if (path === '/auth/v1/logout') { tokens.delete(bearer); return send(res, 204, {}); }
+
+      // ---- Supabase Storage (private "setup" bucket) ----
+      m = /^\/storage\/v1\/object\/(sign\/)?setup\/(.+)$/.exec(path);
+      if (m && req.method === 'POST') {
+        if (m[1]) return send(res, 200, { signedURL: `/object/sign/setup/${m[2]}?token=local` });
+        const body = await readBody(req);
+        storage.set(m[2], body.length);
+        return send(res, 200, { Key: `setup/${m[2]}` });
+      }
+
+      // ---- Stripe plans ----
+      m = /^\/v1\/subscriptions\/(\w+)$/.exec(path);
+      if (m) return subs.has(m[1]) ? send(res, 200, subs.get(m[1])) : send(res, 404, { error: { message: 'No such subscription' } });
+      if (path === '/v1/billing_portal/sessions' && req.method === 'POST') return send(res, 200, { url: `${base}/portal` });
 
       // ---- Stripe ----
       if (path === '/v1/checkout/sessions' && req.method === 'POST') {
@@ -222,7 +294,7 @@ export async function startServices({ port = 8788, dbPort = 54329, workerUrl = (
     ENVIRONMENT: 'development', SHOP_LIVE: 'false',
     SUPABASE_URL: base, SUPABASE_ANON_KEY: 'local-anon-key', SUPABASE_SERVICE_ROLE_KEY: 'local-service-role-key',
     STRIPE_SECRET_KEY: 'sk_test_local', STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET, STRIPE_API_BASE: base,
-    RESEND_API_KEY: 're_local', RESEND_API_BASE: base, TURNSTILE_VERIFY_URL: `${base}/turnstile/v0/siteverify`
+    RESEND_API_KEY: 're_local', RESEND_API_BASE: base, LINK_SIGNING_SECRET: 'local-link-signing-secret', TURNSTILE_VERIFY_URL: `${base}/turnstile/v0/siteverify`
   };
-  return { db, env, emails, sessions, state, rpc, sendEvent, sessionObject, base, async stop() { server.closeAllConnections(); await new Promise((ok) => server.close(ok)); await db.stop(); } };
+  return { db, env, emails, sessions, state, users, links, storage, subs, rpc, sendEvent, sessionObject, base, async stop() { server.closeAllConnections(); await new Promise((ok) => server.close(ok)); await db.stop(); } };
 }

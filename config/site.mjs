@@ -8,10 +8,12 @@ export const site = {
   // Adding a language: add one line here, a locales/<code>.json file, translated product text
   // in the seed file, and the email strings inside that locale file.
   languages: [
-    { code: 'en', prefix: '', locale: 'en-GB', hreflang: 'en', label: 'English' }
-    // Phase 2: { code: 'it', prefix: '/it', locale: 'it-IT', hreflang: 'it', label: 'Italiano' },
-    // Phase 2: { code: 'ru', prefix: '/ru', locale: 'ru-RU', hreflang: 'ru', label: 'Русский' }
+    { code: 'en', prefix: '', locale: 'en-GB', hreflang: 'en', label: 'English', flag: '🇬🇧' },
+    { code: 'it', prefix: '/it', locale: 'it-IT', hreflang: 'it', label: 'Italiano', flag: '🇮🇹' }
   ],
+  // Placeholder only: shown in the switcher as "coming soon". No /ru/ pages are built yet.
+  // When Russian is added, its prices are shown in roubles (RUB) from a separate price list.
+  languageSoon: { code: 'ru', flag: '🇷🇺', currency: 'RUB' },
   gtmId: 'GTM-KTDL2RB7',
   emails: {
     info: 'info@novaporto.eu',
