@@ -220,12 +220,53 @@
       -webkit-mask-composite: source-in;
       mask-image: linear-gradient(to right, transparent, #000 var(--glass-cookie-fade), #000 calc(100% - var(--glass-cookie-fade)), transparent), linear-gradient(to bottom, transparent, #000 var(--glass-cookie-fade), #000 calc(100% - var(--glass-cookie-fade)), transparent);
       mask-composite: intersect; }
+
+    /* =========================================================
+       NOVA CHRISTMAS — remove this block (and the marked HTML/JS)
+       after the season to restore the normal site.
+       Header, footer and the blurred background are not touched.
+       ========================================================= */
+    /* Santa hat on the final A. --logo-w must match the logo width */
+    .nova-brand { position: relative; --logo-w: 100px; }
+    .nova-footer-lockup { position: relative; --logo-w: 150px; }
+    .xmas-hat { position: absolute; left: calc(var(--logo-w) * .769); top: calc(var(--logo-w) * -.095); width: calc(var(--logo-w) * .2); height: auto; overflow: visible;
+      transform: rotate(10deg); transform-origin: 45% 88%; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35));
+      animation: xmas-hat-sway 5s ease-in-out infinite; }
+    @keyframes xmas-hat-sway { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(13deg); } }
+    @media (max-width: 760px) { .nova-brand { --logo-w: 84px; } }
+    /* Snow canvas: above the background, under the header and footer */
+    .xmas-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+    /* Cool, icy glow on the big N instead of the warm one */
+    .n { filter: drop-shadow(0 0 2px rgba(246, 251, 255, 1)) drop-shadow(0 0 8px rgba(226, 240, 255, 1)) drop-shadow(0 0 20px rgba(200, 225, 250, .85)) drop-shadow(0 0 44px rgba(175, 208, 245, .6)); animation-name: xmas-glow-ice; }
+    @keyframes xmas-glow-ice {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(246, 251, 255, 1)) drop-shadow(0 0 8px rgba(226, 240, 255, 1)) drop-shadow(0 0 20px rgba(200, 225, 250, .85)) drop-shadow(0 0 44px rgba(175, 208, 245, .6)); }
+      50% { filter: drop-shadow(0 0 1px rgba(246, 251, 255, .6)) drop-shadow(0 0 4px rgba(226, 240, 255, .45)) drop-shadow(0 0 10px rgba(200, 225, 250, .3)) drop-shadow(0 0 22px rgba(175, 208, 245, .15)); }
+    }
+    /* Snow resting on top of the big N (same box as .n) */
+    .xmas-ncap { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(var(--s) * 0.339); height: calc(var(--s) * 0.375); z-index: 2;
+      overflow: visible; pointer-events: none; filter: drop-shadow(0 0 4px rgba(225, 238, 255, .9)) drop-shadow(0 0 14px rgba(200, 225, 250, .5)); }
+    /* Christmas bauble bouncing beside the footer logo, like the old orange dot */
+    .xmas-bauble { position: absolute; right: -16px; bottom: 18px; /* 18px = the logo's margin-bottom */ width: 12px; height: auto; overflow: visible; pointer-events: none;
+      transform-origin: center bottom; animation: xmas-bauble-bounce 3.5s ease-in-out infinite; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+    @keyframes xmas-bauble-bounce {
+      0%, 42%, 100% { transform: translateY(0) scale(1); }
+      5% { transform: translateY(-14px) scale(.94, 1.08); }
+      12% { transform: translateY(0) scale(1.08, .9); }
+      20% { transform: translateY(-8px) scale(.96, 1.04); }
+      27% { transform: translateY(0) scale(1.05, .94); }
+      35% { transform: translateY(-3px) scale(.98, 1.02); }
+      42% { transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) { .xmas-hat, .xmas-bauble { animation: none; } }
+    /* NOVA CHRISTMAS — end of block */
   </style>
 </head>
 <body>
   <header class="nova-header">
     <a class="nova-brand" href="./" aria-label="NOVA home">
       <svg class="nova-wordmark" viewBox="0 -4 714 208" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H48L130 134.4V0H170V200H122L40 65.6V200H0Z M190 100a106 106 0 1 0 212 0a106 106 0 1 0-212 0Z M230 100a66 66 0 1 0 132 0a66 66 0 1 0-132 0Z M390 0H435L490 112.2L545 0H590L490 204Z M714 200H669L614 87.8L559 200H514L614-4Z"/></svg>
+      <!-- NOVA CHRISTMAS: Santa hat on the final A (header) -->
+      <svg class="xmas-hat" viewBox="0 0 64 58" aria-hidden="true" focusable="false"><defs><linearGradient id="xh-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0603f"/><stop offset=".55" stop-color="#d63a26"/><stop offset="1" stop-color="#a5211a"/></linearGradient><radialGradient id="xh-fur" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cfdbe6"/></radialGradient></defs><path d="M7 45C9 27 19 10 36 7C48 5 57 13 58 27C55 21 49 18 44 21C47 29 50 37 51 45Z" fill="url(#xh-red)"/><path d="M36 7C48 5 57 13 58 27C55 21 49 18 44 21C42 15 39 10 36 7Z" fill="#000" opacity=".14"/><rect x="3" y="40" width="52" height="12" rx="6" fill="url(#xh-fur)"/><g class="xmas-hat-pom"><circle cx="57.5" cy="28.5" r="6" fill="url(#xh-fur)"/></g></svg>
     </a>
     <nav class="nova-header-nav" aria-label="Main navigation">
       <a href="./">Home</a>
@@ -237,6 +278,8 @@
   <h1 style="position:absolute;left:-9999px">NOVA</h1>
   <canvas id="bg" aria-hidden="true"></canvas>
   <img class="n" src="data:image/png;base64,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" alt="NOVA">
+  <!-- NOVA CHRISTMAS: snow resting on the two tops of the big N -->
+  <svg class="xmas-ncap" viewBox="0 0 210 232" aria-hidden="true" focusable="false"><defs><linearGradient id="xn-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce8f3"/></linearGradient></defs><g transform="translate(0 2) scale(1 .62)"><path fill="url(#xn-snow)" d="M-3 4C-5-3 5-9 15-7C23-12 37-11 44-6C53-10 65-7 69-1C72 3 69 7 65 6C62 12 56 9 53 6C45 8 31 7 21 7C16 13 9 12 8 7C2 8-2 7-3 4Z"/><path fill="url(#xn-snow)" d="M142 4C140-3 150-10 161-7C170-12 186-11 193-6C202-9 212-5 212 1C214 5 211 8 207 7C203 14 197 11 195 7C186 9 172 8 163 8C158 14 152 12 150 7C145 8 142 7 142 4Z"/></g></svg>
   <script>
     var canvas = document.getElementById('bg');
     var gl = canvas.getContext('webgl', { alpha: false, antialias: true });
@@ -262,9 +305,12 @@
         '  vec2 q = vec2(fbm(flow + s), fbm(flow + vec2(5.2, 1.3) - s));',
         '  vec2 r = vec2(fbm(flow + 3.0 * q + vec2(1.7, 9.2) + s * 1.5), fbm(flow + 3.0 * q + vec2(8.3, 2.8) - s));',
         '  float f = fbm(flow + 3.0 * r); float x = f * 2.2 + q.x * 1.3 + r.y * 0.8;',
-        '  vec3 iri = 0.5 + 0.5 * cos(6.2832 * (x + vec3(0.0, 0.18, 0.42)));',
+        // NOVA CHRISTMAS: winter-night colours. Normal lines were:
+        //   vec3 iri = 0.5 + 0.5 * cos(6.2832 * (x + vec3(0.0, 0.18, 0.42)));
+        //   vec3 color = mix(vec3(0.122), iri * 0.85, smoothstep(-0.25, 0.45, f + 0.6 * q.y) * 0.8);
+        '  vec3 iri = 0.5 + 0.5 * cos(6.2832 * (x * 0.8 + vec3(0.50, 0.57, 0.66)));',
         '  iri = mix(iri, vec3(0.91, 0.333, 0.176), smoothstep(0.55, 0.95, iri.r) * 0.6);',
-        '  vec3 color = mix(vec3(0.122), iri * 0.85, smoothstep(-0.25, 0.45, f + 0.6 * q.y) * 0.8);',
+        '  vec3 color = mix(vec3(0.085, 0.1, 0.13), iri * 0.8, smoothstep(-0.25, 0.45, f + 0.6 * q.y) * 0.8);',
         '  return color;',
         '}',
         'void main() { gl_FragColor = vec4(sceneColor(uv), 1.0); }'
@@ -378,6 +424,9 @@
         <div class="nova-footer-brand">
           <div class="nova-footer-lockup" aria-label="NOVA">
             <svg class="nova-wordmark" viewBox="0 -4 714 208" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M0 0H48L130 134.4V0H170V200H122L40 65.6V200H0Z M190 100a106 106 0 1 0 212 0a106 106 0 1 0-212 0Z M230 100a66 66 0 1 0 132 0a66 66 0 1 0-132 0Z M390 0H435L490 112.2L545 0H590L490 204Z M714 200H669L614 87.8L559 200H514L614-4Z"/></svg>
+            <!-- NOVA CHRISTMAS: Santa hat on the final A and bouncing bauble (footer) -->
+            <svg class="xmas-hat" viewBox="0 0 64 58" aria-hidden="true" focusable="false"><defs><linearGradient id="xh-red-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0603f"/><stop offset=".55" stop-color="#d63a26"/><stop offset="1" stop-color="#a5211a"/></linearGradient><radialGradient id="xh-fur-f" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cfdbe6"/></radialGradient></defs><path d="M7 45C9 27 19 10 36 7C48 5 57 13 58 27C55 21 49 18 44 21C47 29 50 37 51 45Z" fill="url(#xh-red-f)"/><path d="M36 7C48 5 57 13 58 27C55 21 49 18 44 21C42 15 39 10 36 7Z" fill="#000" opacity=".14"/><rect x="3" y="40" width="52" height="12" rx="6" fill="url(#xh-fur-f)"/><g class="xmas-hat-pom"><circle cx="57.5" cy="28.5" r="6" fill="url(#xh-fur-f)"/></g></svg>
+            <svg class="xmas-bauble" viewBox="0 0 24 30" aria-hidden="true" focusable="false"><defs><radialGradient id="xb-red" cx=".35" cy=".38" r=".75"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".45" stop-color="#f2500f"/><stop offset="1" stop-color="#a8250a"/></radialGradient><linearGradient id="xb-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8893a"/><stop offset=".5" stop-color="#f3d58a"/><stop offset="1" stop-color="#a87a2e"/></linearGradient></defs><path d="M12 0.8a2.2 2.2 0 1 1-.01 0Z" fill="none" stroke="#e7c873" stroke-width="1.2"/><rect x="8.5" y="3.6" width="7" height="3.6" rx="1" fill="url(#xb-gold)"/><circle cx="12" cy="18" r="11" fill="url(#xb-red)"/><path d="M3.2 16.5c5 2.2 12.6 2.2 17.6 0" fill="none" stroke="#f3d58a" stroke-width="1" opacity=".75"/><ellipse cx="8.3" cy="13.3" rx="2.6" ry="1.6" transform="rotate(-35 8.3 13.3)" fill="#fff" opacity=".55"/></svg>
           </div>
           <p>A space where you can meet new customers.</p>
         </div>
@@ -479,5 +528,67 @@
       if (c) { apply(c); } else { open(); }
     })();
   </script>
+  <!-- NOVA CHRISTMAS: snowfall . Settings in cfg -->
+  <script>
+    (function () {
+      var cfg = {count:  130,  size:  [0.7,  4.0],  speed:  [0.2,  1.05],  opacity:  [0.3,  0.95],  drift:  0.35,  depth:  true,  mouse:  true,  sparkle:  true};
+      if (innerWidth < 760) cfg.count = Math.round(cfg.count * .5);
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      var c = document.createElement('canvas');
+      c.className = 'xmas-snow'; c.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(c);
+      var ctx = c.getContext('2d'), W = 0, H = 0, flakes = [], gust = 0, lastX = null, last = 0, running = false;
+      var sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+      var s = sprite.getContext('2d'), g = s.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(250,253,255,.9)'); g.addColorStop(1, 'rgba(235,245,255,0)');
+      s.fillStyle = g; s.fillRect(0, 0, 64, 64);
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function lerp(r, t) { return r[0] + (r[1] - r[0]) * t; }
+      function reset(f, top) {
+        var z = cfg.depth ? Math.pow(Math.random(), 1.8) : Math.random();
+        f.z = z; f.r = lerp(cfg.size, z); f.vy = lerp(cfg.speed, cfg.depth ? z : Math.random()); f.o = lerp(cfg.opacity, cfg.depth ? z : Math.random());
+        f.x = Math.random() * W; f.y = top ? -12 : Math.random() * H; f.ph = Math.random() * 6.283; f.sw = rnd(.4, 1.2);
+        f.tw = cfg.sparkle && Math.random() < .12 ? rnd(.02, .05) : 0;
+        return f;
+      }
+      function resize() {
+        var d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+        c.width = W * d; c.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      }
+      function draw(dt) {
+        ctx.clearRect(0, 0, W, H); gust *= Math.pow(.95, dt);
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.ph += .012 * dt * f.sw;
+          f.y += f.vy * dt;
+          f.x += (Math.sin(f.ph) * cfg.drift + gust * (.3 + f.z)) * dt;
+          if (f.y > H + 12) reset(f, true);
+          if (f.x > W + 12) f.x = -12; else if (f.x < -12) f.x = W + 12;
+          var a = f.o; if (f.tw) a *= .55 + .45 * Math.sin(f.ph * f.tw * 60);
+          var size = f.r * 3;
+          ctx.globalAlpha = a; ctx.drawImage(sprite, f.x - size / 2, f.y - size / 2, size, size);
+        }
+      }
+      function frame(ms) {
+        if (!running) return;
+        var dt = last ? Math.min((ms - last) / 16.67, 3) : 1; last = ms;
+        draw(dt); requestAnimationFrame(frame);
+      }
+      function start() { if (running || reduce.matches || document.hidden) return; running = true; last = 0; requestAnimationFrame(frame); }
+      function stop() { running = false; }
+      resize();
+      for (var i = 0; i < cfg.count; i++) flakes.push(reset({}, false));
+      draw(0);
+      addEventListener('resize', function () { resize(); draw(0); });
+      document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+      reduce.addEventListener('change', function () { reduce.matches ? (stop(), draw(0)) : start(); });
+      if (cfg.mouse) addEventListener('pointermove', function (e) {
+        if (lastX !== null) gust = Math.max(-2, Math.min(2, gust + (e.clientX - lastX) * .004));
+        lastX = e.clientX;
+      }, { passive: true });
+      start();
+    })();
+  </script>
+  <!-- NOVA CHRISTMAS: end of snowfall -->
 </body>
 </html>
